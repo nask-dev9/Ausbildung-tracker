@@ -4522,10 +4522,7 @@ try {
 
         return sendJson(res, 201, getApplication(userId, id));
 
-      // } catch (error) {
-      //   console.error('Application creation error:', error.message);
-      //   return sendJson(res, 400, { error: 'Could not create application.' });
-      // }
+
             } catch (error) {
         console.error('Application creation error:', error.message);
         return sendJson(res, error.statusCode || 500, {
@@ -4674,20 +4671,6 @@ try {
   }
 
 
-  // Anything else (GET requests for pages/files) -> serve the frontend
-//   if (req.method === 'GET') {
-//     return serveStatic(req, res);
-//   }
-
-//   res.writeHead(405);
-//   res.end('Method not allowed');
-// });
-
-
-
-// server.listen(PORT, () => {
-//   console.log(`✅ Server running at http://localhost:${PORT}`);
-// });
 
 if (req.method === 'GET') {
   const url = new URL(
