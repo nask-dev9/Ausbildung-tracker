@@ -1,0 +1,26 @@
+/* Device accessibility and theme preferences */
+
+.ait-reduce-motion *,
+.ait-reduce-motion *::before,
+.ait-reduce-motion *::after {
+  animation-duration: .001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: .001ms !important;
+  scroll-behavior: auto !important;
+}
+
+.ait-large-text body {
+  zoom: 1.1;
+}
+
+#theme-toggle .icon-moon {
+  display: none;
+}
+
+html[data-theme="dark"] #theme-toggle .icon-sun {
+  display: none;
+}
+
+html[data-theme="dark"] #theme-toggle .icon-moon {
+  display: inline;
+}

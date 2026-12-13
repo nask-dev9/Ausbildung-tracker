@@ -1,0 +1,1361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IT Ausbildung Tracker – Find, track and land your IT apprenticeship</title>
+<link rel="stylesheet" href="new.css">
+  <link rel="stylesheet" href="login.css" />
+<meta name="description" content="Discover IT Ausbildung openings in Germany, track every application and never miss a deadline. Fachinformatiker, IT-Systemelektroniker and more.">
+
+
+
+  <link rel="stylesheet" href="auth-menu.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container nav">
+
+    <!-- LOGO -->
+    <a href="home.html" class="logo" aria-label="IT Ausbildung Tracker home">
+      <span class="logo-mark">&lt;/&gt;</span>
+      <span class="logo-text">
+        IT Ausbildung <strong>Tracker</strong>
+      </span>
+    </a>
+
+    <!-- NAVIGATION -->
+    <nav class="main-nav" aria-label="Main navigation">
+      <ul id="menu">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#tracks">IT Berufe</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#listings">Latest openings</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+
+    <!-- ACTION BUTTONS -->
+    <div class="nav-cta">
+      <!-- <a href="#" class="nav-login" data-au-open="login">
+        Log in
+      </a>
+
+      <a href="#" class="nav-register" data-au-open="register">
+        Get Started <span>→</span>
+      </a> -->
+    </div>
+
+  </div>
+</header>
+
+<main id="main">
+
+
+  <!-- HERO -->
+
+<section class="hero-section">
+  <div class="hero-glow"></div>
+
+  <div class="container hero-grid">
+
+    <!-- LEFT SIDE -->
+    <div class="hero-content">
+
+      <span class="hero-eyebrow">
+        <span class="live-dot"></span>
+        New openings added every week
+      </span>
+
+      <h1>
+        Find your IT apprenticeship.
+        <span>Track every step.</span>
+      </h1>
+
+      <p class="hero-description">
+        Discover Ausbildung positions across Germany,
+        organise your applications in one place and
+        never miss an important deadline.
+      </p>
+
+      <!-- SEARCH BAR -->
+      <form class="hero-search" action="#openings" method="get">
+
+        <div class="search-input">
+          <span>⌕</span>
+          <input
+            type="text"
+            name="q"
+            placeholder="Job title or company"
+            aria-label="Job title or company"
+          >
+        </div>
+
+        <div class="search-location">
+          <span>⌖</span>
+          <select name="location" aria-label="Location">
+            <option value="">All of Germany</option>
+            <option>Berlin</option>
+            <option>Hamburg</option>
+            <option>München</option>
+            <option>Köln</option>
+            <option>Frankfurt</option>
+            <option>Stuttgart</option>
+          </select>
+        </div>
+
+        <button type="submit">
+          Search <span>→</span>
+        </button>
+
+      </form>
+
+      <!-- POPULAR SEARCHES -->
+      <div class="hero-popular">
+        <span>🔥 Popular:</span>
+        <a href="#openings">Anwendungsentwicklung</a>
+        <a href="#openings">Systemintegration</a>
+        <a href="#openings">IT-Systemelektroniker</a>
+      </div>
+
+    </div>
+
+    <!-- RIGHT SIDE: DASHBOARD PREVIEW -->
+    <div class="hero-visual">
+
+      <div class="dashboard-card">
+
+        <div class="dashboard-header">
+          <div class="dashboard-title">
+            <span class="dashboard-icon">▣</span>
+            <strong>My applications</strong>
+          </div>
+         <span class="preview-label">Example dashboard</span>
+        </div>
+
+        <div class="dashboard-list">
+
+          <div class="dashboard-row">
+            <div class="company-logo logo-blue">TC</div>
+            <div class="company-info">
+              <strong>Fachinformatiker AE</strong>
+              <span>TechCorp GmbH · Berlin</span>
+            </div>
+            <span class="status interview">Interview</span>
+          </div>
+
+          <div class="dashboard-row">
+            <div class="company-logo logo-teal">DS</div>
+            <div class="company-info">
+              <strong>Fachinformatiker SI</strong>
+              <span>DataSystems AG · Hamburg</span>
+            </div>
+            <span class="status applied">Applied</span>
+          </div>
+
+          <div class="dashboard-row">
+            <div class="company-logo logo-orange">CN</div>
+            <div class="company-info">
+              <strong>IT-Systemelektroniker</strong>
+              <span>CloudNet · München</span>
+            </div>
+            <span class="status waiting">Waiting</span>
+          </div>
+
+          <div class="dashboard-row">
+            <div class="company-logo logo-purple">NX</div>
+            <div class="company-info">
+              <strong>Daten- &amp; Prozessanalyse</strong>
+              <span>Nexus Digital · Köln</span>
+            </div>
+            <span class="status saved">Saved</span>
+          </div>
+
+        </div>
+
+        <!-- DEADLINE -->
+        <div class="dashboard-deadline">
+          <div class="deadline-clock">◷</div>
+       <div>
+          <strong>Example reminder</strong>
+          <span>Upload your certificates before applying</span>
+     </div>
+         <span class="deadline-arrow">›</span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+  <!-- STATS -->
+   <section class="stats-wrapper" id="stats">
+  <!-- Subtle background glow to tie into your navbar gradient -->
+  <div class="stats-glow" aria-hidden="true"></div>
+
+  <div class="stats-container">
+    <div class="stats-header">
+      <div class="stats-pill">
+        <span class="pulse-dot"></span>
+        <span>Platform Impact</span>
+      </div>
+      <h2>Connecting IT talent across <span class="text-gradient">Germany</span></h2>
+      <p class="stats-subtitle">Real-time insights into verified tech apprenticeships and active hiring partners.</p>
+    </div>
+
+    <div class="metrics-grid">
+      <!-- Card 1 -->
+      <div class="metric-card">
+        <div class="metric-top">
+          <div class="metric-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </div>
+          <span class="metric-badge">
+            <span class="badge-dot"></span> Live
+          </span>
+        </div>
+        <div class="metric-value">
+          <span class="counter" data-target="1200" data-suffix="+">0</span>
+        </div>
+        <div class="metric-label">Open positions</div>
+        <div class="metric-subtext">Updated daily across Germany</div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="metric-card">
+        <div class="metric-top">
+          <div class="metric-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg>
+          </div>
+        </div>
+        <div class="metric-value">
+          <span class="counter" data-target="450" data-suffix="+">0</span>
+        </div>
+        <div class="metric-label">Partner companies</div>
+        <div class="metric-subtext">Verified Ausbildungsbetriebe</div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="metric-card">
+        <div class="metric-top">
+          <div class="metric-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+        </div>
+        <div class="metric-value">
+          <span class="counter" data-target="16" data-suffix="">0</span>
+        </div>
+        <div class="metric-label">German states</div>
+        <div class="metric-subtext">100% nationwide coverage</div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="metric-card">
+        <div class="metric-top">
+          <div class="metric-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+          </div>
+        </div>
+        <div class="metric-value">
+          <span class="counter" data-target="5000" data-suffix="+">0</span>
+        </div>
+        <div class="metric-label">Applications tracked</div>
+        <div class="metric-subtext">Managed by aspiring IT pros</div>
+      </div>
+    </div>
+  </div>
+</section>
+ <!-- <section class="stats-section" id="stats">
+  <div class="container">
+    <div class="stats-grid">
+
+      <div class="stat">
+        <div class="stat-icon">⌕</div>
+        <b data-count="1200" data-suffix="+">0</b>
+        <span>Open positions</span>
+      </div>
+
+      <div class="stat">
+        <div class="stat-icon">▣</div>
+        <b data-count="450" data-suffix="+">0</b>
+        <span>Partner companies</span>
+      </div>
+
+      <div class="stat">
+        <div class="stat-icon">⌖</div>
+        <b data-count="16">0</b>
+        <span>German states</span>
+      </div>
+
+      <div class="stat">
+        <div class="stat-icon">↗</div>
+        <b data-count="5000" data-suffix="+">0</b>
+        <span>Applications tracked</span>
+      </div>
+
+    </div>
+  </div>
+</section> -->
+
+  <!-- FEATURES -->
+
+<section id="features" class="features-section">
+  <div class="container">
+
+    <div class="section-head">
+      <span class="kicker">WHY USE OUR TRACKER</span>
+      <h2>Your Ausbildung search, <span>under control.</span></h2>
+      <p>
+        From finding the right IT Ausbildung to managing every application,
+        keep your entire journey organised in one place.
+      </p>
+    </div>
+
+    <div class="features-grid">
+
+      <article class="feature-card">
+        <div class="feature-icon purple">🔎</div>
+        <span class="feature-number">01</span>
+        <h3>Find the Right Ausbildung</h3>
+        <p>Discover IT apprenticeship opportunities and narrow your search by profession, location and start date.</p>
+        <span class="feature-tag">Discover opportunities</span>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-icon cyan">📋</div>
+        <span class="feature-number">02</span>
+        <h3>Track Every Application</h3>
+        <p>Keep applications organised with clear stages, personal notes and an overview of your progress.</p>
+        <span class="feature-tag">Stay organised</span>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-icon purple">⏰</div>
+        <span class="feature-number">03</span>
+        <h3>Never Miss a Deadline</h3>
+        <p>Keep track of important application dates, upcoming interviews and follow-up tasks.</p>
+        <span class="feature-tag">Manage your time</span>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-icon cyan">🏢</div>
+        <span class="feature-number">04</span>
+        <h3>Explore Employers</h3>
+        <p>Review company information, locations and available training opportunities before applying.</p>
+        <span class="feature-tag">Know your employers</span>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-icon purple">📁</div>
+        <span class="feature-number">05</span>
+        <h3>Organise Your Documents</h3>
+        <p>Keep your CV, cover letters and certificates organised so they are easier to access when applying.</p>
+        <span class="feature-tag">Be application-ready</span>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-icon cyan">📊</div>
+        <span class="feature-number">06</span>
+        <h3>Monitor Your Progress</h3>
+        <p>Get a clearer picture of your saved opportunities, submitted applications and upcoming next steps.</p>
+        <span class="feature-tag">See your progress</span>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+  <!-- TRACKS -->
+   <section id="tracks" class="tracks-section">
+
+  <div class="container">
+
+    <!-- SECTION HEADER -->
+    <div class="section-head">
+
+      <span class="kicker">✦ EXPLORE IT CAREERS</span>
+
+      <h2>
+        Find Your Path in
+        <span>IT Ausbildung</span>
+      </h2>
+
+      <p>
+        Discover different IT apprenticeship opportunities in Germany.
+        Choose a career path that matches your interests and skills.
+      </p>
+
+    </div>
+
+
+    <!-- CAREER GRID -->
+    <div class="career-grid">
+
+
+      <!-- 01 -->
+      <article class="career-card">
+
+        <div class="career-top">
+          <div class="career-icon purple-icon">&lt;/&gt;</div>
+          <span class="career-number">01</span>
+        </div>
+
+        <span class="career-category">FACHINFORMATIKER</span>
+
+        <h3>Anwendungsentwicklung</h3>
+
+        <p>
+          Design, develop and test software applications.
+          Perfect for people who enjoy coding and solving
+          complex technical problems.
+        </p>
+
+        <div class="career-tags">
+          <span>3 Years</span>
+          <span>Programming</span>
+        </div>
+
+        <div class="career-footer">
+          <a href="#" data-au-open="register">
+            Explore Openings <span>→</span>
+          </a>
+        </div>
+
+      </article>
+
+
+      <!-- 02 -->
+      <article class="career-card">
+
+        <div class="career-top">
+          <div class="career-icon cyan-icon">⌘</div>
+          <span class="career-number">02</span>
+        </div>
+
+        <span class="career-category">FACHINFORMATIKER</span>
+
+        <h3>Systemintegration</h3>
+
+        <p>
+          Install, configure and maintain IT systems,
+          networks and servers to keep businesses connected
+          and running smoothly.
+        </p>
+
+        <div class="career-tags">
+          <span>3 Years</span>
+          <span>Networks & Systems</span>
+        </div>
+
+        <div class="career-footer">
+          <a href="#" data-au-open="register">
+            Explore Openings <span>→</span>
+          </a>
+        </div>
+
+      </article>
+
+
+      <!-- 03 -->
+      <article class="career-card">
+
+        <div class="career-top">
+          <div class="career-icon blue-icon">↗</div>
+          <span class="career-number">03</span>
+        </div>
+
+        <span class="career-category">FACHINFORMATIKER</span>
+
+        <h3>Daten- und Prozessanalyse</h3>
+
+        <p>
+          Analyse data, identify patterns and improve
+          business processes using digital technologies
+          and analytical methods.
+        </p>
+
+        <div class="career-tags">
+          <span>3 Years</span>
+          <span>Data Analytics</span>
+        </div>
+
+        <div class="career-footer">
+          <a href="#" data-au-open="register">
+            Explore Openings <span>→</span>
+          </a>
+        </div>
+
+      </article>
+
+
+      <!-- 04 -->
+      <article class="career-card">
+
+        <div class="career-top">
+          <div class="career-icon teal-icon">⌁</div>
+          <span class="career-number">04</span>
+        </div>
+
+        <span class="career-category">FACHINFORMATIKER</span>
+
+        <h3>Digitale Vernetzung</h3>
+
+        <p>
+          Connect digital systems, devices and machines.
+          Work with IoT technologies, smart factories
+          and connected infrastructure.
+        </p>
+
+        <div class="career-tags">
+          <span>3 Years</span>
+          <span>IoT & Automation</span>
+        </div>
+
+        <div class="career-footer">
+          <a href="#" data-au-open="register">
+            Explore Openings <span>→</span>
+          </a>
+        </div>
+
+      </article>
+
+
+      <!-- 05 -->
+      <article class="career-card">
+
+        <div class="career-top">
+          <div class="career-icon orange-icon">⚙</div>
+          <span class="career-number">05</span>
+        </div>
+
+        <span class="career-category">IT-SYSTEMELEKTRONIK</span>
+
+        <h3>IT-Systemelektroniker/in</h3>
+
+        <p>
+          Install and maintain IT hardware, electronic
+          equipment and communication systems in
+          professional environments.
+        </p>
+
+        <div class="career-tags">
+          <span>3.5 Years</span>
+          <span>Hardware & Networks</span>
+        </div>
+
+        <div class="career-footer">
+          <a href="#" data-au-open="register">
+            Explore Openings <span>→</span>
+          </a>
+        </div>
+
+      </article>
+
+
+      <!-- 06 -->
+      <article class="career-card">
+
+        <div class="career-top">
+          <div class="career-icon pink-icon">◇</div>
+          <span class="career-number">06</span>
+        </div>
+
+        <span class="career-category">IT-MANAGEMENT</span>
+
+        <h3>Kaufmann/-frau für IT-System-Management</h3>
+
+        <p>
+          Combine business and technology by advising
+          customers, managing IT projects and developing
+          digital business solutions.
+        </p>
+
+        <div class="career-tags">
+          <span>3 Years</span>
+          <span>Business & IT</span>
+        </div>
+
+        <div class="career-footer">
+          <a href="#" data-au-open="register">
+            Explore Openings <span>→</span>
+          </a>
+        </div>
+
+      </article>
+
+
+    </div>
+
+
+    <!-- BOTTOM INFORMATION -->
+    <div class="career-bottom">
+
+      <div>
+        <span class="bottom-label">NOT SURE WHERE TO START?</span>
+        <h3>Find the IT career that fits your interests.</h3>
+        <p>
+          Explore training paths, compare opportunities
+          and take the first step towards your future.
+        </p>
+      </div>
+
+      <a href="#" data-au-open="register" class="career-bottom-btn">
+        Explore All Careers →
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- HOW IT WORKS SECTION -->
+<section id="how" class="how-section">
+
+  <div class="container">
+
+    <!-- HEADING -->
+    <div class="section-head">
+
+      <span class="kicker">✦ HOW IT WORKS</span>
+
+      <h2>
+        From Your First Search
+        <span>To Your Ausbildung Contract</span>
+      </h2>
+
+      <p>
+        Your journey to an IT career in Germany, organised
+        into four simple steps. Everything you need in one place.
+      </p>
+
+    </div>
+
+
+    <!-- FOUR STEPS -->
+    <div class="steps-grid">
+
+      <div class="step-card">
+
+        <div class="step-top">
+          <div class="step-number">01</div>
+          <div class="step-icon">👤</div>
+        </div>
+
+        <span class="step-label">STEP ONE</span>
+
+        <h3>Create Your Account</h3>
+
+        <p>
+          Sign up for free and tell us which IT profession
+          and German region you are interested in.
+        </p>
+
+        <div class="step-bottom">
+          <span>Get started easily</span>
+          <span>→</span>
+        </div>
+
+      </div>
+
+
+      <div class="step-card">
+
+        <div class="step-top">
+          <div class="step-number">02</div>
+          <div class="step-icon">🔎</div>
+        </div>
+
+        <span class="step-label">STEP TWO</span>
+
+        <h3>Discover Openings</h3>
+
+        <p>
+          Explore IT Ausbildung opportunities across Germany
+          and save interesting positions with one click.
+        </p>
+
+        <div class="step-bottom">
+          <span>Find your opportunity</span>
+          <span>→</span>
+        </div>
+
+      </div>
+
+
+      <div class="step-card">
+
+        <div class="step-top">
+          <div class="step-number">03</div>
+          <div class="step-icon">📋</div>
+        </div>
+
+        <span class="step-label">STEP THREE</span>
+
+        <h3>Track Applications</h3>
+
+        <p>
+          Manage your applications, update their status
+          and organise notes, contacts and documents.
+        </p>
+
+        <div class="step-bottom">
+          <span>Stay organised</span>
+          <span>→</span>
+        </div>
+
+      </div>
+
+
+      <div class="step-card">
+
+        <div class="step-top">
+          <div class="step-number">04</div>
+          <div class="step-icon">🎯</div>
+        </div>
+
+        <span class="step-label">STEP FOUR</span>
+
+        <h3>Land Your Offer</h3>
+
+        <p>
+          Prepare for interviews, stay ahead of deadlines
+          and take the final step towards your Ausbildung contract.
+        </p>
+
+        <div class="step-bottom">
+          <span>Your future starts here</span>
+          <span>→</span>
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- APPLICATION PIPELINE -->
+    <div class="pipeline-section">
+
+      <div class="pipeline-heading">
+
+        <div>
+          <span class="pipeline-label">YOUR PERSONAL DASHBOARD</span>
+          <h3>Your Application Pipeline</h3>
+          <p>Every application. Every update. All in one place.</p>
+        </div>
+
+        <div class="pipeline-live">
+          <span></span> Dashboard Preview
+        </div>
+
+      </div>
+
+
+      <!-- PIPELINE STATS -->
+      <div class="pipeline-stats">
+
+        <div class="pipeline-stat">
+          <span>Total Applications</span>
+          <strong>06</strong>
+        </div>
+
+        <div class="pipeline-stat">
+          <span>In Progress</span>
+          <strong>03</strong>
+        </div>
+
+        <div class="pipeline-stat">
+          <span>Interviews</span>
+          <strong>01</strong>
+        </div>
+
+        <div class="pipeline-stat">
+          <span>Offers</span>
+          <strong>00</strong>
+        </div>
+
+      </div>
+
+
+      <!-- PIPELINE BOARD -->
+      <div class="pipeline-board">
+
+        <div class="pipeline-column">
+
+          <div class="pipeline-col-head">
+            <span class="status-dot saved-dot"></span>
+            <h4>Saved</h4>
+            <span class="count">2</span>
+          </div>
+
+          <div class="pipeline-chip">
+            <b>Nexus Digital</b>
+            <small>Daten- &amp; Prozessanalyse</small>
+          </div>
+
+          <div class="pipeline-chip">
+            <b>BlueByte</b>
+            <small>Systemintegration</small>
+          </div>
+
+        </div>
+
+
+        <div class="pipeline-column">
+
+          <div class="pipeline-col-head">
+            <span class="status-dot applied-dot"></span>
+            <h4>Applied</h4>
+            <span class="count">2</span>
+          </div>
+
+          <div class="pipeline-chip">
+            <b>DataSystems AG</b>
+            <small>Systemintegration</small>
+          </div>
+
+          <div class="pipeline-chip">
+            <b>Softwerk</b>
+            <small>Anwendungsentwicklung</small>
+          </div>
+
+        </div>
+
+
+        <div class="pipeline-column">
+
+          <div class="pipeline-col-head">
+            <span class="status-dot waiting-dot"></span>
+            <h4>Waiting</h4>
+            <span class="count">1</span>
+          </div>
+
+          <div class="pipeline-chip">
+            <b>CloudNet</b>
+            <small>IT-Systemelektroniker</small>
+          </div>
+
+        </div>
+
+
+        <div class="pipeline-column">
+
+          <div class="pipeline-col-head">
+            <span class="status-dot interview-dot"></span>
+            <h4>Interview</h4>
+            <span class="count">1</span>
+          </div>
+
+          <div class="pipeline-chip">
+            <b>TechCorp GmbH</b>
+            <small>Anwendungsentwicklung</small>
+          </div>
+
+        </div>
+
+
+        <div class="pipeline-column">
+
+          <div class="pipeline-col-head">
+            <span class="status-dot offer-dot"></span>
+            <h4>Offer</h4>
+            <span class="count">0</span>
+          </div>
+
+          <div class="pipeline-empty">
+            <span>✦</span>
+            <p>Your next win!</p>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="pipeline-footer">
+        <span>✦</span>
+        Stay organised and never lose track of an opportunity.
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+  <!-- LISTINGS (sample) -->
+
+<!-- LATEST IT AUSBILDUNG OPENINGS -->
+<section id="listings" class="listings-section">
+
+  <div class="container">
+
+    <!-- SECTION HEADING -->
+    <div class="section-head">
+
+      <span class="kicker">✦ LATEST OPPORTUNITIES</span>
+
+      <h2>
+        Find Your Next
+        <span class="heading-highlight">IT Ausbildung</span>
+      </h2>
+
+      <p>
+        Explore the latest IT apprenticeship opportunities
+        across Germany and take the next step towards your future.
+      </p>
+
+    </div>
+
+
+    <!-- JOB LISTINGS -->
+    <div class="job-list-container">
+
+      <!-- JOB 1 -->
+      <a href="#" class="job-card">
+
+        <div class="company-logo logo-blue">TC</div>
+
+        <div class="job-content">
+
+          <div class="job-title-row">
+            <h3>Fachinformatiker/in Anwendungsentwicklung</h3>
+            <span class="job-status status-new">New</span>
+          </div>
+
+          <div class="company-name">TechCorp GmbH</div>
+
+          <div class="job-meta">
+            <span>📍 Berlin</span>
+            <span>📅 Start: 01.09.2027</span>
+          </div>
+
+        </div>
+
+        <div class="job-action">
+          <span>2 days ago</span>
+          <div class="job-arrow">→</div>
+        </div>
+
+      </a>
+
+
+      <!-- JOB 2 -->
+      <a href="#" class="job-card">
+
+        <div class="company-logo logo-teal">DS</div>
+
+        <div class="job-content">
+
+          <div class="job-title-row">
+            <h3>Fachinformatiker/in Systemintegration</h3>
+            <span class="job-status status-new">New</span>
+          </div>
+
+          <div class="company-name">DataSystems AG</div>
+
+          <div class="job-meta">
+            <span>📍 Hamburg</span>
+            <span>📅 Start: 01.08.2027</span>
+          </div>
+
+        </div>
+
+        <div class="job-action">
+          <span>3 days ago</span>
+          <div class="job-arrow">→</div>
+        </div>
+
+      </a>
+
+
+      <!-- JOB 3 -->
+      <a href="#" class="job-card">
+
+        <div class="company-logo logo-orange">CN</div>
+
+        <div class="job-content">
+
+          <div class="job-title-row">
+            <h3>IT-Systemelektroniker/in</h3>
+            <span class="job-status status-hiring">Hiring</span>
+          </div>
+
+          <div class="company-name">CloudNet</div>
+
+          <div class="job-meta">
+            <span>📍 München</span>
+            <span>📅 Start: 01.09.2027</span>
+          </div>
+
+        </div>
+
+        <div class="job-action">
+          <span>5 days ago</span>
+          <div class="job-arrow">→</div>
+        </div>
+
+      </a>
+
+
+      <!-- JOB 4 -->
+      <a href="#" class="job-card">
+
+        <div class="company-logo logo-purple">NX</div>
+
+        <div class="job-content">
+
+          <div class="job-title-row">
+            <h3>Fachinformatiker/in Daten- und Prozessanalyse</h3>
+            <span class="job-status status-hiring">Hiring</span>
+          </div>
+
+          <div class="company-name">Nexus Digital</div>
+
+          <div class="job-meta">
+            <span>📍 Köln</span>
+            <span>📅 Start: 01.10.2027</span>
+          </div>
+
+        </div>
+
+        <div class="job-action">
+          <span>1 week ago</span>
+          <div class="job-arrow">→</div>
+        </div>
+
+      </a>
+
+
+      <!-- BROWSE MORE -->
+      <div class="browse-more">
+
+        <div class="browse-text">
+          <h3>Looking for more opportunities?</h3>
+          <p>Explore more IT Ausbildung positions across Germany.</p>
+        </div>
+
+        <a href="#" class="browse-btn" data-au-open="register">
+          Browse All Openings <span>→</span>
+        </a>
+
+      </div>
+
+      <div class="listing-note">
+        <span>✦</span>
+        New opportunities added regularly
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+  <!-- /////////////// -->
+
+<section class="tech-section">
+  <h1>Explore IT Ausbildung in Germany</h1>
+  <p class="subtitle">
+    Start Your Career in Information Technology
+  </p>
+
+  <div class="tech-container">
+
+    <a href="#" data-au-open="login"
+       target="_blank" class="tech-card">
+      <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600"
+           alt="Application Development">
+      <div class="overlay">
+        <h2>Anwendungsentwicklung</h2>
+        <p>Learn Software & App Development</p>
+        <span>Explore More →</span>
+      </div>
+    </a>
+
+    <a href="#" data-au-open="login"
+       target="_blank" class="tech-card">
+      <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600"
+           alt="System Integration">
+      <div class="overlay">
+        <h2>Systemintegration</h2>
+        <p>Learn Networks & IT Infrastructure</p>
+        <span>Explore More →</span>
+      </div>
+    </a>
+
+    <a href="#" data-au-open="login"
+       target="_blank" class="tech-card">
+      <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600"
+           alt="IT Security">
+      <div class="overlay">
+        <h2>IT Security</h2>
+        <p>Protect Systems & Digital Data</p>
+        <span>Explore More →</span>
+      </div>
+    </a>
+
+    <a
+       target="_blank" class="tech-card">
+      <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600"
+           alt="Cloud Computing">
+      <div class="overlay">
+        <h2>Cloud Computing</h2>
+        <p>Explore Modern Cloud Technologies</p>
+        <span>Explore More →</span>
+      </div>
+    </a>
+
+    <a
+       target="_blank" class="tech-card">
+      <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=600"
+           alt="Ausbildung Requirements">
+      <div class="overlay">
+        <h2>Requirements</h2>
+        <p>Discover Skills & Qualifications</p>
+        <span>Explore More →</span>
+      </div>
+    </a>
+
+    <a
+       target="_blank" class="tech-card">
+      <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=600"
+           alt="IT Career">
+      <div class="overlay">
+        <h2>Career Opportunities</h2>
+        <p>Build Your Future in Germany</p>
+        <span>Explore More →</span>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+
+<!-- FAQ SECTION -->
+<section id="faq" class="faq-section">
+  <div class="faq-container">
+
+    <div class="faq-heading">
+      <span class="faq-kicker">FAQ</span>
+      <h2>Frequently Asked Questions</h2>
+      <p>
+        Find answers to common questions about IT Ausbildung,
+        applications and your career journey in Germany.
+      </p>
+    </div>
+
+    <div class="faq-list">
+
+      <details class="faq-item">
+        <summary>
+          <span>Is the IT Ausbildung Tracker free?</span>
+          <span class="faq-icon">+</span>
+        </summary>
+        <div class="faq-answer">
+          Yes, creating an account and tracking your applications
+          is completely free. You can organise your IT Ausbildung
+          search and manage your applications in one place.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>
+          <span>Which IT professions are covered?</span>
+          <span class="faq-icon">+</span>
+        </summary>
+        <div class="faq-answer">
+          We cover Fachinformatiker (Anwendungsentwicklung,
+          Systemintegration, Daten- und Prozessanalyse,
+          Digitale Vernetzung), IT-Systemelektroniker,
+          Kaufleute für IT-Systemmanagement and related
+          IT apprenticeships.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>
+          <span>Do I need German language skills?</span>
+          <span class="faq-icon">+</span>
+        </summary>
+        <div class="faq-answer">
+          Most IT Ausbildung programmes in Germany are taught
+          in German. A good level of German is usually required.
+          Individual language requirements depend on the employer
+          and the specific training programme.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>
+          <span>When should I start applying?</span>
+          <span class="faq-icon">+</span>
+        </summary>
+        <div class="faq-answer">
+          Many companies start recruiting 9–12 months before
+          the Ausbildung begins, often for August or September.
+          Start researching early and keep track of application
+          deadlines to avoid missing opportunities.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>
+          <span>Can I track applications I found elsewhere?</span>
+          <span class="faq-icon">+</span>
+        </summary>
+        <div class="faq-answer">
+          Absolutely! You can manually add applications from
+          other websites and manage company details, application
+          status, notes, contacts and documents in one place.
+        </div>
+      </details>
+
+    </div>
+
+
+
+    <!-- BOTTOM INFO -->
+    <div class="faq-bottom">
+      <div class="faq-bottom-icon">?</div>
+      <div>
+        <h3>Still have questions?</h3>
+        <p>We're here to help you organise your Ausbildung journey.</p>
+      </div>
+      <a href="mailto:support@example.com" class="faq-contact">
+        Contact Us →
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA SECTION -->
+<section class="final-cta">
+  <div class="cta-container">
+
+    <span class="cta-label">✦ YOUR FUTURE STARTS HERE</span>
+
+    <h2>
+      Ready to Start Your
+      <span>IT Ausbildung in Germany?</span>
+    </h2>
+
+    <p>
+      Discover opportunities, track your applications
+      and stay ahead of every deadline.
+      Your IT career starts with one step.
+    </p>
+
+    <div class="cta-buttons">
+      <a href="#" data-au-open="register" class="cta-primary">
+        Create Free Account →
+      </a>
+
+      <a href="#" class="cta-secondary">
+        Explore IT Ausbildung
+      </a>
+    </div>
+
+    <div class="cta-trust">
+      <span>✓ Free Registration</span>
+      <span>✓ Easy Application Tracking</span>
+      <span>✓ Never Miss a Deadline</span>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+
+<footer class="site-footer">
+  <div class="container">
+
+    <div class="footer-main">
+
+      <!-- Brand -->
+      <div class="footer-brand">
+        <a href="home.html" class="footer-logo">
+          <span class="logo-mark">&lt;/&gt;</span>
+          <span>IT Ausbildung <strong>Tracker</strong></span>
+        </a>
+
+        <p class="footer-description">
+          Your starting point for a career in IT.
+          Discover Ausbildung opportunities, organise applications
+          and stay on track towards your professional future in Germany.
+        </p>
+
+        <span class="footer-tagline">
+          <span class="tag-dot"></span>
+          Built for the next generation of IT professionals
+        </span>
+      </div>
+
+      <!-- Product -->
+      <div class="footer-column">
+        <h5>Platform</h5>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#openings">Latest Openings</a></li>
+          <li><a href="#how">How It Works</a></li>
+          <li><a href="#" data-au-open="register">My Dashboard</a></li>
+        </ul>
+      </div>
+
+      <!-- Careers -->
+      <div class="footer-column">
+        <h5>IT Careers</h5>
+        <ul>
+          <li><a href="#tracks">Application Development</a></li>
+          <li><a href="#tracks">System Integration</a></li>
+          <li><a href="#tracks">Data & Process Analysis</a></li>
+          <li><a href="#tracks">Digital Networking</a></li>
+        </ul>
+      </div>
+
+      <!-- Company -->
+      <div class="footer-column">
+        <h5>Information</h5>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="impressum.html">Impressum</a></li>
+          <li><a href="datenschutz.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="footer-bottom">
+      <p>
+        © <span id="year">2026</span> IT Ausbildung Tracker.
+        All rights reserved.
+      </p>
+
+      <p class="footer-bottom-note">
+        <span class="bottom-icon">✦</span>
+        Start your IT career with confidence.
+      </p>
+    </div>
+
+  </div>
+</footer>
+
+
+
+
+<script src="web.js"></script>
+
+</body>
+</html>

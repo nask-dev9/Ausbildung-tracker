@@ -1,0 +1,569 @@
+/* ==========================================================
+   home.css – Home welcome section for Ausbildung Application Tracker
+   Everything is scoped to .hp, so no existing style is affected.
+   Colors follow the existing look (indigo accents, blue search
+   button, navy primary button, rounded white cards).
+   ========================================================== */
+
+.hp{
+  --hp-indigo:#4f46e5;
+  --hp-blue:#2563eb;
+  --hp-navy:#0f172a;
+  --hp-ink:#0f172a;
+  --hp-muted:#64748b;
+  --hp-line:#e2e8f0;
+  --hp-soft:#f5f7ff;
+  max-width:1090px;
+  margin:28px auto 8px;
+  padding:0 16px;
+  font-family:inherit;
+  color:var(--hp-ink);
+  background:none;
+  border:0;
+  box-shadow:none;
+}
+.hp *,.hp *::before,.hp *::after{box-sizing:border-box}
+.hp.hp-hidden{display:none}
+.hp h2,.hp h3,.hp h4,.hp p,.hp ol,.hp ul{margin:0;padding:0}
+.hp ol,.hp ul{list-style:none}
+
+/* ---------- Hero ---------- */
+.hp-hero{
+  display:grid;
+  grid-template-columns:1.25fr .75fr;
+  gap:32px;
+  align-items:center;
+  padding:40px;
+  border-radius:24px;
+  border:1px solid var(--hp-line);
+  background:
+    radial-gradient(600px 260px at 100% 0,rgba(99,102,241,.14),transparent 70%),
+    linear-gradient(180deg,#fff,#f8faff);
+  box-shadow:0 10px 30px rgba(15,23,42,.06);
+}
+.hp-eyebrow{
+  display:inline-block;
+  font-size:.72rem;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--hp-indigo);
+}
+.hp .hp-title{
+  margin-top:10px;
+  font-size:clamp(1.8rem,4vw,2.7rem);
+  line-height:1.1;
+  letter-spacing:-.03em;
+  font-weight:800;
+  color:var(--hp-ink);
+}
+.hp .hp-title span{
+  background:linear-gradient(90deg,var(--hp-indigo),var(--hp-blue));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.hp .hp-lead{
+  margin-top:14px;
+  color:var(--hp-muted);
+  font-size:1.02rem;
+  line-height:1.6;
+  max-width:540px;
+}
+
+/* Quick search (pill, like the existing search bar) */
+.hp .hp-search{
+  margin:24px 0 0;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:6px 6px 6px 18px;
+  background:#fff;
+  border:1px solid var(--hp-line);
+  border-radius:999px;
+  box-shadow:0 6px 18px rgba(15,23,42,.06);
+  max-width:560px;
+}
+.hp .hp-search:focus-within{
+  border-color:var(--hp-indigo);
+  box-shadow:0 0 0 4px rgba(79,70,229,.14);
+}
+.hp .hp-search input{
+  flex:1;
+  min-width:0;
+  width:auto;
+  height:auto;
+  margin:0;
+  padding:10px 4px;
+  border:0;
+  border-radius:0;
+  outline:0;
+  background:transparent;
+  box-shadow:none;
+  font:inherit;
+  font-size:.95rem;
+  color:var(--hp-ink);
+}
+.hp .hp-search button{
+  flex:none;
+  width:auto;
+  margin:0;
+  padding:11px 24px;
+  border:0;
+  border-radius:999px;
+  background:var(--hp-blue);
+  color:#fff;
+  font:inherit;
+  font-weight:600;
+  font-size:.92rem;
+  cursor:pointer;
+  transition:background .15s;
+}
+.hp .hp-search button:hover{background:#1d4ed8}
+
+.hp-actions{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+.hp .hp-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:11px 20px;
+  border-radius:12px;
+  border:1px solid transparent;
+  font-weight:600;
+  font-size:.92rem;
+  text-decoration:none;
+  transition:transform .15s,box-shadow .15s,background .15s;
+}
+.hp .hp-btn:hover{transform:translateY(-1px)}
+.hp .hp-btn-dark{background:var(--hp-navy);color:#fff}
+.hp .hp-btn-dark:hover{box-shadow:0 8px 18px rgba(15,23,42,.25)}
+.hp .hp-btn-ghost{background:#fff;color:var(--hp-ink);border-color:var(--hp-line)}
+.hp .hp-btn-ghost:hover{background:var(--hp-soft)}
+
+/* Fields card */
+.hp-fields{
+  background:#fff;
+  border:1px solid var(--hp-line);
+  border-radius:18px;
+  padding:22px;
+  box-shadow:0 6px 18px rgba(15,23,42,.05);
+}
+.hp-fields h3{font-size:1rem;font-weight:700}
+.hp-fields p{margin-top:4px;color:var(--hp-muted);font-size:.85rem}
+.hp-chips{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.hp .hp-chip{
+  width:auto;
+  margin:0;
+  padding:8px 14px;
+  border:1px solid var(--hp-line);
+  border-radius:999px;
+  background:var(--hp-soft);
+  color:#3730a3;
+  font:inherit;
+  font-size:.85rem;
+  font-weight:600;
+  cursor:pointer;
+  transition:background .15s,color .15s,border-color .15s;
+}
+.hp .hp-chip:hover{background:var(--hp-indigo);border-color:var(--hp-indigo);color:#fff}
+
+/* ---------- Sections ---------- */
+.hp-section{margin-top:44px}
+.hp-head{text-align:center;max-width:620px;margin:0 auto 24px}
+.hp .hp-head h3{
+  margin-top:6px;
+  font-size:clamp(1.4rem,3vw,1.8rem);
+  letter-spacing:-.02em;
+  font-weight:800;
+}
+.hp .hp-head p{margin-top:8px;color:var(--hp-muted)}
+
+.hp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.hp-card{
+  background:#fff;
+  border:1px solid var(--hp-line);
+  border-radius:18px;
+  padding:22px;
+  transition:transform .2s,box-shadow .2s;
+}
+.hp-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(15,23,42,.08)}
+.hp-ico{
+  width:44px;height:44px;
+  display:grid;place-items:center;
+  margin-bottom:14px;
+  border-radius:12px;
+  font-size:1.25rem;
+  background:linear-gradient(135deg,rgba(79,70,229,.12),rgba(37,99,235,.12));
+}
+.hp .hp-card h4{font-size:1rem;font-weight:700;margin-bottom:6px}
+.hp .hp-card p{color:var(--hp-muted);font-size:.92rem;line-height:1.55}
+
+/* Steps */
+.hp-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:hp}
+.hp-step{
+  position:relative;
+  padding:22px;
+  background:#fff;
+  border:1px solid var(--hp-line);
+  border-radius:18px;
+}
+.hp-step::before{
+  counter-increment:hp;
+  content:counter(hp);
+  display:grid;place-items:center;
+  width:36px;height:36px;
+  margin-bottom:14px;
+  border-radius:50%;
+  background:var(--hp-indigo);
+  color:#fff;
+  font-weight:800;
+}
+.hp .hp-step h4{font-size:1rem;font-weight:700;margin-bottom:6px}
+.hp .hp-step p{color:var(--hp-muted);font-size:.9rem;line-height:1.55}
+
+/* Divider that leads into the existing dashboard */
+.hp-divider{
+  margin-top:40px;
+  display:flex;align-items:center;gap:14px;
+  color:var(--hp-muted);
+  font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+}
+.hp-divider::before,.hp-divider::after{content:"";flex:1;height:1px;background:var(--hp-line)}
+
+/* Focus visibility */
+.hp a:focus-visible,.hp button:focus-visible{outline:3px solid rgba(79,70,229,.45);outline-offset:2px}
+
+/* ---------- Responsive ---------- */
+@media (max-width:900px){
+  .hp-hero{grid-template-columns:1fr;padding:28px}
+  .hp-grid{grid-template-columns:1fr 1fr}
+  .hp-steps{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  .hp-hero{padding:22px;border-radius:20px}
+  .hp-grid,.hp-steps{grid-template-columns:1fr}
+  .hp .hp-search{border-radius:20px;flex-wrap:wrap;padding:10px}
+  .hp .hp-search input{flex:1 1 100%;padding:8px}
+  .hp .hp-search button{flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){
+  .hp *{transition:none!important}
+}
+
+
+/* /////////////////////////// A   P   P  L  Y /////////////// */
+.apply-btn {
+  /* Layout & Sizing */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 16px;
+
+  /* Typography */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #f3e8ff; /* Soft violet white */
+  text-decoration: none;
+
+  /* Unique Dark Violet Background */
+  background-color: #2e1065;
+  border: 1px solid rgba(192, 132, 252, 0.3); /* Subtle light purple edge */
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(46, 16, 101, 0.25);
+
+  /* Smooth Motion */
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Hover Effect: Soft lift & border highlight */
+.apply-btn:hover {
+  background-color: #3b0764;
+  border-color: rgba(192, 132, 252, 0.6);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(46, 16, 101, 0.35);
+}
+
+/* Click / Active State */
+.apply-btn:active {
+  transform: scale(0.96) translateY(0);
+  box-shadow: 0 1px 3px rgba(46, 16, 101, 0.2);
+}
+
+/* SVG Icon Animation */
+.apply-btn .apply-icon {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  transition: transform 0.2s ease;
+}
+
+.apply-btn:hover .apply-icon {
+  transform: translate(2px, -2px);
+}
+
+
+
+
+/* ////////////////// SAVED JOB BUTTON ///////// */
+
+.save-job-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+/* Hover effect */
+.save-job-btn:hover {
+  background-color: rgba(108, 43, 217, 0.08); /* light purple tint on hover */
+}
+
+.save-job-btn:active {
+  transform: scale(0.92);
+}
+
+/* Icon style matching the image */
+.save-job-btn .bookmark-icon {
+  width: 24px;
+  height: 24px;
+  stroke: #5d82ff; /* Purple color matching image */
+  fill: transparent;
+  transition: fill 0.2s ease, stroke 0.2s ease;
+}
+
+/* Optional: Filled state when saved */
+.save-job-btn.saved .bookmark-icon {
+  fill: #6c2bd9;
+  stroke: #6c2bd9;
+}
+
+
+/* ///////////// TRACK BUTTON ///////////// */
+.track-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #6c2bd9; /* Matching professional purple palette */
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Hover state */
+.track-btn:hover {
+  background-color: #5b21b6;
+  box-shadow: 0 4px 12px rgba(108, 43, 217, 0.25);
+  transform: translateY(-1px);
+}
+
+/* Active / Click state */
+.track-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+/* Icon style */
+.track-btn .track-icon {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.track-btn:hover .track-icon {
+  transform: rotate(90deg); /* Subtle rotate effect on hover */
+}
+
+/* Toggled / Tracking active state */
+.track-btn.tracking {
+  background-color: #10b981; /* Green state when tracked */
+  color: #ffffff;
+}
+
+/* //////////////////// COMPARE JOB ///////// */
+.secondary-btn.compare-job-btn {
+  /* Layout & Sizing */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 14px;
+
+  /* Typography */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #4b5563; /* Professional neutral slate-gray text */
+
+  /* Transparent & Soft Styling */
+  background-color: rgba(75, 85, 99, 0.04); /* Faint transparent gray tint */
+  border: 1px solid rgba(75, 85, 99, 0.15); /* Soft, subtle border */
+  border-radius: 8px;
+  cursor: pointer;
+
+  /* Smooth Transitions */
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(4px);
+}
+
+/* Hover: Slightly deeper tint and clean slate border */
+.secondary-btn.compare-job-btn:hover {
+  background-color: rgba(75, 85, 99, 0.09);
+  border-color: rgba(75, 85, 99, 0.3);
+  color: #1f2937;
+  transform: translateY(-1px);
+}
+
+/* Click / Active State: Tactile click feedback */
+.secondary-btn.compare-job-btn:active {
+  transform: scale(0.96) translateY(0);
+  background-color: rgba(75, 85, 99, 0.14);
+  border-color: rgba(75, 85, 99, 0.4);
+}
+
+/* Icon Styling */
+.secondary-btn.compare-job-btn .compare-icon {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  opacity: 0.85;
+}
+
+/* Toggled / Selected State (Optional for JS) */
+.secondary-btn.compare-job-btn.selected {
+  background-color: rgba(108, 43, 217, 0.08); /* Matches your purple accent theme */
+  border-color: rgba(108, 43, 217, 0.3);
+  color: #6c2bd9;
+}
+/* //////////////////////// SHARE ///////////// */
+.share-job-btn {
+  /* Layout & Sizing */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 14px;
+
+  /* Typography */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #4b5563; /* Subtle slate gray text */
+
+  /* Soft & Transparent Styling */
+  background-color: rgba(75, 85, 99, 0.04); /* Faint transparent tint */
+  border: 1px solid rgba(75, 85, 99, 0.15); /* Delicate border */
+  border-radius: 8px;
+  cursor: pointer;
+
+  /* Smooth Motion */
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(4px);
+}
+
+/* Hover Effect: Soft highlight & subtle lift */
+.share-job-btn:hover {
+  background-color: rgba(75, 85, 99, 0.09);
+  border-color: rgba(75, 85, 99, 0.3);
+  color: #1f2937;
+  transform: translateY(-1px);
+}
+
+/* Click / Active Vibe: Tactile inward press */
+.share-job-btn:active {
+  transform: scale(0.96) translateY(0);
+  background-color: rgba(75, 85, 99, 0.14);
+  border-color: rgba(75, 85, 99, 0.4);
+}
+
+/* Share Icon Styling */
+.share-job-btn .share-icon {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  opacity: 0.85;
+  transition: transform 0.2s ease;
+}
+
+/* Subtle icon hover motion */
+.share-job-btn:hover .share-icon {
+  transform: scale(1.1);
+}
+/* /////////////// C   O       P      Y ///////////////// */
+.copy-job-btn {
+  /* Layout & Sizing */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 14px;
+
+  /* Typography - Distinct Royal Indigo Color */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #4338ca;
+
+  /* Transparent & Soft Indigo Styling */
+  background-color: rgba(67, 56, 202, 0.04); /* Faint transparent indigo tint */
+  border: 1px solid rgba(67, 56, 202, 0.18); /* Soft indigo border */
+  border-radius: 8px;
+  cursor: pointer;
+
+  /* Smooth Motion */
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(4px);
+}
+
+/* Hover Effect: Richer glow & subtle lift */
+.copy-job-btn:hover {
+  background-color: rgba(67, 56, 202, 0.09);
+  border-color: rgba(67, 56, 202, 0.35);
+  color: #3730a3;
+  transform: translateY(-1px);
+}
+
+/* Click / Active Vibe: Tactile inward press */
+.copy-job-btn:active {
+  transform: scale(0.96) translateY(0);
+  background-color: rgba(67, 56, 202, 0.15);
+  border-color: rgba(67, 56, 202, 0.45);
+}
+
+/* Copy Icon Unique Styling */
+.copy-job-btn .copy-icon {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  opacity: 0.9;
+  transition: transform 0.2s ease;
+}
+
+/* Subtle icon scale on hover */
+.copy-job-btn:hover .copy-icon {
+  transform: scale(1.1);
+}
+
+/* Success / Copied State (Optional JS Trigger) */
+.copy-job-btn.copied {
+  background-color: rgba(16, 185, 129, 0.08); /* Switches to soft green on success */
+  border-color: rgba(16, 185, 129, 0.3);
+  color: #047857;
+}

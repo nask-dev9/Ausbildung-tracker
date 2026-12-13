@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings</title>
+
+   <link href="https://fonts.googleapis.com/css2?family=Rubik&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="setting-page.css">
+
+
+  <link rel="stylesheet" href="auth-menu.css">
+</head>
+<body data-au-settings-page>
+<div class="top">
+  <div class="top-in">
+    <a class="back" href="index.html">&larr; Back to tracker</a>
+    <h1>Settings</h1>
+    <span class="saved ok" id="saved">All changes saved</span>
+    <input class="find" id="find" type="search" placeholder="Search settings" aria-label="Search settings">
+
+    <div class="ha" id="ha"></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <nav class="side" id="nav" aria-label="Settings sections"></nav>
+  <main id="main"></main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<datalist id="cities"><option value="Berlin"><option value="Hamburg"><option value="München"><option value="Köln"><option value="Frankfurt am Main"><option value="Stuttgart"><option value="Düsseldorf"><option value="Leipzig"><option value="Dresden"><option value="Hannover"><option value="Nürnberg"><option value="Bremen"></datalist>
+
+  <script src="web.js"></script>
+<script src="settings-page.js"></script>
+
+
+
+</body>
+</html>

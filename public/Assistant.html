@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>German Application Assistant</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="Assistant.css"/>
+</head>
+<body>
+
+<div class="top">
+  <div class="top-in">
+    <div class="top-row">
+      <a href="index.html">&larr; Back to tracker</a>
+      <h1>German Application Assistant</h1>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Application sections">
+  <button class="tab" role="tab" data-tab="letter" aria-selected="true">
+    Cover letter
+  </button>
+
+  <button class="tab" role="tab" data-tab="cv-maker" aria-selected="false">
+    CV Maker
+  </button>
+
+  <button class="tab" role="tab" data-tab="lists" aria-selected="false">
+    CV and document checklists
+  </button>
+
+  <button class="tab" role="tab" data-tab="words" aria-selected="false">
+    German terms explained
+  </button>
+</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ============ COVER LETTER ============ -->
+
+<section id="tab-letter">
+
+  <!-- COVER LETTER HEADER -->
+  <div class="letter-heading">
+    <div>
+      <span class="letter-eyebrow">APPLICATION WORKSPACE</span>
+      <h1>Create your German cover letter</h1>
+      <p>Prepare a professional Anschreiben tailored to your chosen vacancy.</p>
+    </div>
+
+    <div class="letter-heading-status">
+      <span class="letter-status-dot"></span>
+      Draft workspace
+    </div>
+  </div>
+
+
+  <div class="letter-layout letter-workspace">
+
+    <!-- =====================================
+         LEFT: FORM SECTIONS
+    ====================================== -->
+
+    <div class="letter-form">
+
+      <!-- 01 VACANCY DETAILS -->
+      <details class="box letter-step"
+               name="letter-sections"
+               open>
+
+        <summary class="letter-step-heading">
+
+          <span class="letter-step-number">01</span>
+
+          <span class="letter-step-title">
+            <strong>Vacancy details</strong>
+            <small>Company, job title and application information</small>
+          </span>
+
+          <span class="letter-chevron"></span>
+
+        </summary>
+
+
+        <div class="letter-step-content">
+
+          <div class="grid">
+
+            <label class="f full">
+              Choose from your tracker or saved jobs
+
+              <select id="v-pick">
+                <option value="">Enter manually</option>
+              </select>
+            </label>
+
+
+            <label class="f">
+              Company
+
+              <input id="v-company"
+                     type="text"
+                     placeholder="e.g. Bechtle GmbH">
+            </label>
+
+
+            <label class="f">
+              Location
+
+              <input id="v-location"
+                     type="text"
+                     placeholder="e.g. Heilbronn">
+            </label>
+
+
+            <label class="f full">
+              Job title
+
+              <input id="v-role"
+                     type="text"
+                     placeholder="e.g. Fachinformatiker/in für Anwendungsentwicklung">
+
+              <span class="hint">
+                Use the exact title from the job advertisement.
+              </span>
+            </label>
+
+
+            <label class="f">
+              IT field
+
+              <select id="v-field">
+                <option value="">General IT</option>
+                <option>Anwendungsentwicklung</option>
+                <option>Systemintegration</option>
+                <option>IT-System-Elektroniker</option>
+                <option>Daten- und Prozessanalyse</option>
+                <option>Digitale Vernetzung</option>
+                <option>Digitalisierungsmanagement</option>
+                <option>IT-Systemmanagement</option>
+              </select>
+            </label>
+
+
+            <label class="f">
+              Start date
+
+              <input id="v-start" type="date">
+            </label>
+
+
+            <label class="f">
+              Reference number
+
+              <input id="v-ref"
+                     type="text"
+                     placeholder="Optional">
+            </label>
+
+
+            <label class="f">
+              Salutation
+
+              <select id="v-sal">
+                <option value="">Sehr geehrte Damen und Herren</option>
+                <option value="Frau">Frau ...</option>
+                <option value="Herr">Herr ...</option>
+              </select>
+            </label>
+
+
+            <label class="f full"
+                   id="v-contact-wrap"
+                   hidden>
+
+              Contact person (last name)
+
+              <input id="v-contact"
+                     type="text"
+                     placeholder="e.g. Müller">
+
+            </label>
+
+
+            <label class="f full">
+              Requirements from the job advertisement
+
+              <textarea id="v-ad"
+                        placeholder="Separate with commas, e.g. Java, Teamfähigkeit, Netzwerke"></textarea>
+
+              <span class="hint">
+                Used to compare the job requirements with your skills.
+              </span>
+            </label>
+
+
+            <label class="f full">
+              Why this company?
+
+              <textarea id="v-why"
+                        placeholder="Write one or two sentences in German explaining why you want to work for this company."></textarea>
+
+              <span class="hint">
+                Be specific. Mention something about the company or its work.
+              </span>
+            </label>
+
+          </div>
+
+        </div>
+
+      </details>
+
+
+      <!-- 02 ABOUT YOU -->
+      <details class="box letter-step"
+               name="letter-sections">
+
+        <summary class="letter-step-heading">
+
+          <span class="letter-step-number">02</span>
+
+          <span class="letter-step-title">
+            <strong>About you</strong>
+            <small>Personal details, education and skills</small>
+          </span>
+
+          <span class="letter-chevron"></span>
+
+        </summary>
+
+
+        <div class="letter-step-content">
+
+          <div class="grid">
+
+            <label class="f full">
+              Full name
+
+              <input id="f-name"
+                     type="text"
+                     autocomplete="name">
+            </label>
+
+
+            <label class="f">
+              Street and number
+
+              <input id="f-street"
+                     type="text"
+                     autocomplete="street-address">
+            </label>
+
+
+            <label class="f">
+              Postcode and city
+
+              <input id="f-city"
+                     type="text"
+                     placeholder="e.g. 10115 Berlin">
+            </label>
+
+
+            <label class="f">
+              Email
+
+              <input id="f-email"
+                     type="email"
+                     autocomplete="email">
+            </label>
+
+
+            <label class="f">
+              Phone (optional)
+
+              <input id="f-phone"
+                     type="tel"
+                     autocomplete="tel">
+            </label>
+
+
+            <label class="f">
+              School qualification
+
+              <input id="f-qual"
+                     type="text"
+                     list="quals"
+                     placeholder="e.g. Realschulabschluss">
+
+              <datalist id="quals">
+                <option value="Hauptschulabschluss">
+                <option value="Realschulabschluss">
+                <option value="Fachhochschulreife">
+                <option value="Abitur">
+              </datalist>
+            </label>
+
+
+            <label class="f">
+              Qualification status
+
+              <select id="f-status">
+                <option value="done">Already earned</option>
+                <option value="planned">Expected</option>
+              </select>
+            </label>
+
+
+            <label class="f">
+              Month and year
+
+              <input id="f-edudate"
+                     type="text"
+                     placeholder="e.g. Juli 2026">
+            </label>
+
+
+            <label class="f">
+              German level (optional)
+
+              <select id="f-german">
+                <option value="">Do not mention</option>
+                <option value="Muttersprache">Native language</option>
+                <option value="C1">C1</option>
+                <option value="B2">B2</option>
+                <option value="B1">B1</option>
+              </select>
+            </label>
+
+
+            <label class="f full">
+              IT skills (optional)
+
+              <input id="f-skills"
+                     type="text"
+                     placeholder="e.g. HTML, CSS, JavaScript, C++, Windows, Linux">
+
+              <span class="hint">
+                Only include skills you can genuinely demonstrate.
+              </span>
+            </label>
+
+          </div>
+
+          <div class="letter-generate-area">
+
+            <p>
+              Check your information before generating the letter.
+            </p>
+
+            <button class="btn main"
+                    id="btn-generate"
+                    type="button">
+              Generate cover letter
+            </button>
+
+          </div>
+
+        </div>
+
+      </details>
+
+
+      <!-- 03 REVIEW -->
+      <details class="box letter-step"
+               name="letter-sections">
+
+        <summary class="letter-step-heading">
+
+          <span class="letter-step-number">03</span>
+
+          <span class="letter-step-title">
+            <strong>Review and final checks</strong>
+            <small>Check the letter before using it</small>
+          </span>
+
+          <span class="letter-chevron"></span>
+
+        </summary>
+
+
+        <div class="letter-step-content">
+
+          <div class="letter-review-info">
+            <strong>Before submitting your application</strong>
+
+            <p>
+              Check the company name, contact person, dates,
+              German grammar and every statement in your letter.
+            </p>
+          </div>
+
+          <div id="left"></div>
+
+          <label class="letter-review-check">
+            <input type="checkbox"
+                   id="reviewed"
+                   disabled>
+
+            <span>
+              I have read the entire letter, corrected it
+              and checked every name, date and statement.
+            </span>
+          </label>
+
+          <div class="actions">
+
+            <button class="btn"
+                    id="btn-copy"
+                    type="button"
+                    disabled>
+              Copy text
+            </button>
+
+            <button class="btn"
+                    id="btn-dl"
+                    type="button"
+                    disabled>
+              Download .txt
+            </button>
+
+            <button class="btn"
+                    id="btn-print"
+                    type="button"
+                    disabled>
+              Print
+            </button>
+
+          </div>
+
+          <span class="hint">
+            A one-page German cover letter usually contains
+            approximately 250–350 words.
+          </span>
+
+        </div>
+
+      </details>
+
+    </div>
+
+
+    <!-- =====================================
+         RIGHT: LETTER EDITOR
+    ====================================== -->
+
+    <div class="letter-editor">
+
+      <div class="letter-editor-header">
+
+        <div>
+          <span class="letter-eyebrow">YOUR DOCUMENT</span>
+          <h2>Cover letter preview</h2>
+          <p>Edit the generated German draft directly below.</p>
+        </div>
+
+        <span id="wc" class="letter-word-count">
+          0 words
+        </span>
+
+      </div>
+
+
+      <div class="letter-editor-notice">
+        <strong>Important:</strong>
+        This is an editable draft, not a finished application.
+        Correct it and complete every placeholder before sending.
+      </div>
+
+
+      <textarea id="draft"
+                spellcheck="true"
+                lang="de"
+                placeholder="Complete the vacancy and personal information, then click Generate cover letter."></textarea>
+
+
+      <div class="match" id="match"></div>
+
+
+      <div class="letter-editor-footer">
+
+        <div class="letter-editor-footer-text">
+          <strong>Final review required</strong>
+          <span>Read and verify your letter before copying or printing.</span>
+        </div>
+
+        <span class="letter-editor-hint">
+          Editable document
+        </span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+  <!-- //////////  CV MAKER FOR YOU ///////// -->
+
+<section id="tab-cv-maker" hidden>
+
+  <div class="cv-heading">
+    <div>
+      <span class="cv-eyebrow">APPLICATION WORKSPACE</span>
+      <h1>Build your German CV</h1>
+      <p>Create a professional Lebenslauf tailored to your target company.</p>
+    </div>
+    <div class="cv-heading-note">
+      <span class="cv-heading-dot"></span>
+      Live preview
+    </div>
+  </div>
+
+  <div class="layout cv-workspace">
+
+    <!-- LEFT: CV FORM -->
+    <div class="cv-form">
+
+      <!-- 01 TARGET COMPANY -->
+      <details class="box cv-step" name="cv-sections" open>
+        <summary class="cv-step-heading">
+          <span class="cv-step-number">01</span>
+          <span class="cv-step-title">
+            <strong>Target company</strong>
+            <small>Choose the job you are applying for</small>
+          </span>
+          <span class="cv-chevron"></span>
+        </summary>
+
+        <div class="cv-step-content">
+
+          <label class="f">
+            Saved job or application
+            <select id="t-pick">
+              <option value="">Enter manually</option>
+            </select>
+          </label>
+
+          <div class="grid">
+            <label class="f">
+              Company
+              <input id="t-company" type="text">
+            </label>
+
+            <label class="f">
+              Job title
+              <input id="t-role" type="text">
+            </label>
+          </div>
+
+          <label class="f">
+            Job ad text
+            <textarea id="t-text" rows="6"></textarea>
+          </label>
+
+          <div class="status" id="t-status"></div>
+
+        </div>
+      </details>
+
+
+      <!-- 02 PERSONAL DETAILS -->
+      <details class="box cv-step" name="cv-sections">
+        <summary class="cv-step-heading">
+          <span class="cv-step-number">02</span>
+          <span class="cv-step-title">
+            <strong>Personal details</strong>
+            <small>Name, address and contact information</small>
+          </span>
+          <span class="cv-chevron"></span>
+        </summary>
+
+        <div class="cv-step-content">
+
+          <div class="grid">
+
+            <label class="f full">
+              Full name
+              <input id="p-name" data-s="p"
+                     data-k="name" type="text">
+            </label>
+
+            <label class="f">
+              Street and number
+              <input data-s="p" data-k="street" type="text">
+            </label>
+
+            <label class="f">
+              Postcode and city
+              <input data-s="p" data-k="city" type="text">
+            </label>
+
+            <label class="f">
+              Email
+              <input data-s="p" data-k="email" type="email">
+            </label>
+
+            <label class="f">
+              Phone
+              <input data-s="p" data-k="phone" type="tel">
+            </label>
+
+            <label class="f">
+              Date of birth
+              <input data-s="p" data-k="birth" type="date">
+            </label>
+
+            <label class="f">
+              Place of birth
+              <input data-s="p" data-k="birthplace" type="text">
+            </label>
+
+          </div>
+
+        </div>
+      </details>
+
+
+      <!-- 03 SCHOOL EDUCATION -->
+      <details class="box cv-step" name="cv-sections">
+        <summary class="cv-step-heading">
+          <span class="cv-step-number">03</span>
+          <span class="cv-step-title">
+            <strong>School education</strong>
+            <small>Qualifications and education history</small>
+          </span>
+          <span class="cv-chevron"></span>
+        </summary>
+
+        <div class="cv-step-content">
+
+          <div id="rows-edu"></div>
+
+          <button class="btn" type="button" data-add="edu">
+            + Add school
+          </button>
+
+        </div>
+      </details>
+
+
+      <!-- 04 WORK EXPERIENCE -->
+      <details class="box cv-step" name="cv-sections">
+        <summary class="cv-step-heading">
+          <span class="cv-step-number">04</span>
+          <span class="cv-step-title">
+            <strong>Internships and work</strong>
+            <small>Practical experience and responsibilities</small>
+          </span>
+          <span class="cv-chevron"></span>
+        </summary>
+
+        <div class="cv-step-content">
+
+          <div id="rows-exp"></div>
+
+          <button class="btn" type="button" data-add="exp">
+            + Add experience
+          </button>
+
+        </div>
+      </details>
+
+
+      <!-- 05 IT SKILLS -->
+      <details class="box cv-step" name="cv-sections">
+        <summary class="cv-step-heading">
+          <span class="cv-step-number">05</span>
+          <span class="cv-step-title">
+            <strong>IT skills</strong>
+            <small>Technical knowledge and software skills</small>
+          </span>
+          <span class="cv-chevron"></span>
+        </summary>
+
+        <div class="cv-step-content">
+
+          <div id="rows-skills"></div>
+
+          <button class="btn" type="button" data-add="skills">
+            + Add skill
+          </button>
+
+        </div>
+      </details>
+
+
+      <!-- 06 LANGUAGES AND INTERESTS -->
+      <details class="box cv-step" name="cv-sections">
+        <summary class="cv-step-heading">
+          <span class="cv-step-number">06</span>
+          <span class="cv-step-title">
+            <strong>Languages and interests</strong>
+            <small>Language proficiency and personal interests</small>
+          </span>
+          <span class="cv-chevron"></span>
+        </summary>
+
+        <div class="cv-step-content">
+
+          <div id="rows-langs"></div>
+
+          <button class="btn" type="button" data-add="langs">
+            + Add language
+          </button>
+
+          <label class="f interests-field">
+            Interests
+            <input id="interests" type="text">
+          </label>
+
+          <label class="check">
+            <input type="checkbox" id="sig">
+            Add a signature line
+          </label>
+
+        </div>
+      </details>
+
+    </div>
+
+
+    <!-- RIGHT: LIVE PREVIEW -->
+    <div class="cv-preview-column">
+
+      <div class="box rec">
+
+        <div class="cv-preview-heading">
+          <span class="cv-eyebrow">JOB REQUIREMENTS</span>
+          <h2>What the company asks for</h2>
+        </div>
+
+        <div id="rec"></div>
+
+      </div>
+
+
+      <div class="cv-preview-toolbar">
+
+        <div>
+          <span class="cv-eyebrow">YOUR DOCUMENT</span>
+          <h2>CV preview</h2>
+        </div>
+
+        <div class="actions">
+
+          <button id="cv-btn-copy" type="button">
+            Copy text
+          </button>
+
+          <button id="cv-btn-print" type="button">
+            Save as PDF
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <div id="paper"></div>
+
+      <p class="note">
+        Your CV updates as you enter information.
+        Choose Save as PDF when it is ready.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+  <!-- ============ CHECKLISTS ============ -->
+  <!-- <section id="tab-lists" hidden>
+    <p class="lead">Check these before you send an application. Your ticks are saved in this browser.</p>
+    <div class="two">
+      <div class="box"><h2>CV (Lebenslauf)</h2><div id="cv-progress"></div><ul class="checks" id="cv-list"></ul></div>
+      <div class="box"><h2>Documents (Anlagen)</h2><div id="doc-progress"></div><ul class="checks" id="doc-list"></ul></div>
+    </div>
+  </section> -->
+
+<section id="tab-lists" hidden>
+
+  <div class="checklist-intro">
+    <div class="checklist-intro-text">
+      <span class="section-kicker">APPLICATION PREPARATION</span>
+      <h1>Your application checklist</h1>
+      <p class="lead">
+        Check these before you send an application. Your ticks are saved in this browser.
+      </p>
+    </div>
+    <div class="checklist-intro-mark">
+      <span>✓</span>
+      <small>READY<br>TO APPLY</small>
+    </div>
+  </div>
+
+  <div class="checklist-banner">
+    <span class="checklist-banner-icon">i</span>
+    <p>
+      <strong>Small details matter.</strong>
+      Make sure your CV and supporting documents are complete and ready to submit.
+    </p>
+    <span class="checklist-banner-label">FINAL REVIEW</span>
+  </div>
+
+  <div class="two checklist-layout">
+
+    <div class="box checklist-box">
+      <div class="checklist-card-heading">
+        <div class="checklist-card-symbol">01</div>
+        <div>
+          <span class="checklist-label">YOUR PROFESSIONAL PROFILE</span>
+          <h2>CV <span>(Lebenslauf)</span></h2>
+          <p>Review your experience, education and personal details.</p>
+        </div>
+      </div>
+
+      <div class="checklist-card-progress">
+        <span>Completion status</span>
+        <span class="checklist-card-arrow">↗</span>
+      </div>
+
+      <div id="cv-progress"></div>
+
+      <div class="checklist-separator"></div>
+
+      <ul class="checks" id="cv-list"></ul>
+
+      <div class="checklist-card-bottom">
+        <span>01 / 02</span>
+        <span>LEBENSLAUF</span>
+      </div>
+    </div>
+
+    <div class="box checklist-box">
+      <div class="checklist-card-heading">
+        <div class="checklist-card-symbol documents-symbol">02</div>
+        <div>
+          <span class="checklist-label">SUPPORTING MATERIAL</span>
+          <h2>Documents <span>(Anlagen)</span></h2>
+          <p>Check your certificates, references and attachments.</p>
+        </div>
+      </div>
+
+      <div class="checklist-card-progress">
+        <span>Completion status</span>
+        <span class="checklist-card-arrow">↗</span>
+      </div>
+
+      <div id="doc-progress"></div>
+
+      <div class="checklist-separator"></div>
+
+      <ul class="checks" id="doc-list"></ul>
+
+      <div class="checklist-card-bottom">
+        <span>02 / 02</span>
+        <span>ANLAGEN</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="checklist-ending">
+    <span class="checklist-ending-icon">✓</span>
+    <div>
+      <strong>Ready for the next step?</strong>
+      <p>A complete application helps present your qualifications clearly.</p>
+    </div>
+    <span class="checklist-ending-note">CHECK · REVIEW · APPLY</span>
+  </div>
+
+</section>
+
+
+  <!-- ============ GLOSSARY ============ -->
+  <section id="tab-words" hidden>
+    <p class="lead">Words you will meet in German job ads and application forms, in plain English.</p>
+    <input class="search" id="term-search" type="search" placeholder="Search a word, e.g. Zeugnis or probation">
+    <div class="box"><ul class="terms" id="terms"></ul></div>
+  </section>
+
+</div>
+
+<div id="print"></div>
+
+<script src="Assistant.js"></script>
+
+</body>
+</html>

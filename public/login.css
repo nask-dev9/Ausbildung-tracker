@@ -1,0 +1,552 @@
+/* ==========================================================================
+   Enterprise Corporate Job Board: Authentication & Modal Interface
+   ========================================================================== */
+
+/* Root & Theme Variables (Inspired by LinkedIn / Indeed Design Systems) */
+/* ==========================================================================
+   Modern Blue & White SaaS Auth & Profile System
+   ========================================================================== */
+:root {
+  --corp-bg: #f4f7fb;
+  --corp-surface: #ffffff;
+  --corp-surface-hover: #f1f5f9;
+  --corp-border: #e2e8f0;
+  --corp-border-focus: #2563eb;
+  --corp-text: #0f172a;
+  --corp-muted: #64748b;
+  --corp-primary: #2563eb;
+  --corp-primary-hover: #1d4ed8;
+  --corp-ring: rgba(37, 99, 235, 0.16);
+}
+
+/* Base Buttons - Crisp SaaS Action Controls */
+.au-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-family: "Inter", -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  line-height: 1.25;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.au-btn:hover {
+  transform: translateY(-1px);
+}
+
+.au-btn:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.au-btn:focus-visible {
+  outline: none;
+  border-color: var(--corp-border-focus);
+  box-shadow: 0 0 0 3px var(--corp-ring);
+}
+
+.au-btn-ghost {
+  background: var(--corp-surface);
+  color: var(--corp-primary);
+  border-color: rgba(37, 99, 235, 0.28);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.au-btn-ghost:hover {
+  background: rgba(37, 99, 235, 0.07);
+  border-color: var(--corp-primary);
+  color: var(--corp-primary-hover);
+  box-shadow: 0 4px 12px -4px rgba(37, 99, 235, 0.22);
+}
+
+.au-btn-primary {
+  background: linear-gradient(135deg, var(--corp-primary), var(--corp-primary-hover));
+  color: #ffffff;
+  box-shadow: 0 4px 12px -3px rgba(37, 99, 235, 0.42);
+}
+
+.au-btn-primary:hover {
+  background: linear-gradient(135deg, var(--corp-primary-hover), #1e40af);
+  box-shadow: 0 6px 16px -3px rgba(37, 99, 235, 0.5);
+}
+
+.au-btn[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* User Profile Badge & Slot */
+.au-slot {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.au-user {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 14px 5px 5px;
+  border: 1px solid var(--corp-border);
+  border-radius: 999px;
+  background: var(--corp-surface);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--corp-text);
+  box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.06);
+  transition:
+    border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.au-user:hover {
+  border-color: rgba(37, 99, 235, 0.45);
+  box-shadow: 0 6px 16px -4px rgba(37, 99, 235, 0.16);
+  transform: translateY(-1px);
+}
+
+.au-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #3b82f6, var(--corp-primary-hover));
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35);
+}
+
+.au-hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Glass-Tinted SaaS Modal Architecture
+   ========================================================================== */
+.au-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: corpFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.au-modal {
+  position: relative;
+  width: 100%;
+  max-width: 448px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  background: linear-gradient(180deg, #ffffff 0%, #fafcff 100%);
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  border-radius: 20px;
+  padding: 36px 32px 30px;
+  color: var(--corp-text);
+  box-shadow:
+    0 24px 60px -15px rgba(15, 23, 42, 0.24),
+    0 0 0 1px rgba(37, 99, 235, 0.06);
+  animation: corpModalPopup 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.au-modal,
+.au-modal * {
+  box-sizing: border-box;
+}
+
+.au-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: var(--corp-surface-hover);
+  font-size: 1.35rem;
+  line-height: 1;
+  color: var(--corp-muted);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.au-close:hover {
+  background: rgba(37, 99, 235, 0.1);
+  border-color: rgba(37, 99, 235, 0.2);
+  color: var(--corp-primary);
+  transform: rotate(90deg);
+}
+
+.au-close:focus-visible {
+  outline: none;
+  border-color: var(--corp-border-focus);
+  box-shadow: 0 0 0 3px var(--corp-ring);
+}
+
+.au-modal h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  color: var(--corp-text);
+}
+
+.au-sub {
+  margin: 8px 0 24px;
+  color: var(--corp-muted);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+/* ==========================================================================
+   Refined SaaS Input Fields
+   ========================================================================== */
+.au-field {
+  margin-bottom: 18px;
+}
+
+.au-field label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 0.8rem;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  color: var(--corp-text);
+}
+
+.au-input-wrap {
+  position: relative;
+}
+
+.au-field input[type="text"],
+.au-field input[type="email"],
+.au-field input[type="password"] {
+  width: 100%;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--corp-border);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--corp-text);
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  outline: 0;
+  transition:
+    border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.2s ease;
+}
+
+.au-field input:focus {
+  border-color: var(--corp-border-focus);
+  box-shadow: 0 0 0 3.5px var(--corp-ring);
+}
+
+.au-field input[aria-invalid="true"] {
+  border-color: #dc2626;
+  background: #fffafa;
+  box-shadow: 0 0 0 3.5px rgba(220, 38, 38, 0.14);
+}
+
+.au-field input[type="password"] {
+  padding-right: 74px;
+}
+
+.au-toggle {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: var(--corp-primary);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 650;
+  cursor: pointer;
+  padding: 5px 9px;
+  border-radius: 7px;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.au-toggle:hover {
+  background: rgba(37, 99, 235, 0.09);
+  color: var(--corp-primary-hover);
+}
+
+.au-toggle:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--corp-ring);
+}
+
+.au-err {
+  display: block;
+  min-height: 0;
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: #dc2626;
+  font-weight: 550;
+}
+
+.au-hint {
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: var(--corp-muted);
+}
+
+.au-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 6px 0 20px;
+  font-size: 0.88rem;
+}
+
+.au-check {
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+  color: var(--corp-text);
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+}
+
+.au-check input {
+  accent-color: var(--corp-primary);
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Feedback Alert Banners */
+.au-form-msg {
+  margin: 0 0 18px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  display: none;
+  font-weight: 550;
+}
+
+.au-form-msg.show {
+  display: block;
+  animation: corpFadeIn 0.2s ease;
+}
+
+.au-form-msg.error {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.au-form-msg.ok {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+}
+
+/* Primary Form Submit Button */
+.au-submit {
+  width: 100%;
+  padding: 12.5px 20px;
+  margin-top: 6px;
+  background: linear-gradient(135deg, var(--corp-primary), var(--corp-primary-hover));
+  color: #ffffff;
+  border-radius: 12px;
+  border: 0;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: -0.005em;
+  cursor: pointer;
+  box-shadow: 0 6px 16px -4px rgba(37, 99, 235, 0.45);
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.au-submit:hover {
+  background: linear-gradient(135deg, var(--corp-primary-hover), #1e40af);
+  box-shadow: 0 8px 20px -4px rgba(37, 99, 235, 0.55);
+  transform: translateY(-1px);
+}
+
+.au-submit:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.au-submit:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3.5px var(--corp-ring);
+}
+
+.au-submit[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.au-switch {
+  margin: 22px 0 0;
+  text-align: center;
+  font-size: 0.89rem;
+  color: var(--corp-muted);
+}
+
+.au-link {
+  border: 0;
+  background: none;
+  padding: 0 2px;
+  border-radius: 4px;
+  font-family: inherit;
+  font-weight: 650;
+  color: var(--corp-primary);
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.au-link:hover {
+  color: var(--corp-primary-hover);
+  background: rgba(37, 99, 235, 0.08);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.au-note {
+  margin: 16px 0 0;
+  font-size: 0.78rem;
+  color: var(--corp-muted);
+  text-align: center;
+}
+
+/* ==========================================================================
+   Full Page Route Views
+   ========================================================================== */
+.au-anchor-btn {
+  text-decoration: none;
+}
+
+.au-page-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 20px;
+  background:
+    radial-gradient(circle at top, rgba(37, 99, 235, 0.08), transparent 52%),
+    var(--corp-bg);
+  font-family: inherit;
+}
+
+.au-page-card {
+  position: relative;
+  max-height: none;
+  overflow: visible;
+  margin: 0 auto;
+}
+
+.au-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 16px;
+  padding: 5px 10px 5px 4px;
+  border-radius: 8px;
+  color: var(--corp-muted);
+  font-size: 0.88rem;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+}
+
+.au-back:hover {
+  color: var(--corp-primary);
+  background: rgba(37, 99, 235, 0.07);
+  transform: translateX(-2px);
+}
+
+/* ==========================================================================
+   Animations & Responsive Adjustments
+   ========================================================================== */
+@keyframes corpFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes corpModalPopup {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 600px) {
+  .au-slot .au-btn {
+    padding: 8px 14px;
+    font-size: 0.84rem;
+  }
+
+  .au-user .au-name {
+    display: none;
+  }
+
+  .au-modal {
+    padding: 28px 20px 24px;
+    border-radius: 16px;
+  }
+}
+
+
+/* CSP: replacements for inline styles */
+body.au-auth-page {
+  margin: 0;
+}
+
+.au-auth-page #au-page {
+  width: 100%;
+  max-width: 440px;
+}

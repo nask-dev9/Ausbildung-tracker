@@ -1,0 +1,474 @@
+/* ==========================================================================
+   settings.css  –  Settings & Preferences (one file, replaces BOTH old blocks)
+
+   Contains:
+     1. Visibility helper
+     2. Settings modal frame        (header card + panel card, from your CSS)
+     3. Tabs, fields, switches, buttons, danger zone, sticky footer
+     4. Responsive + accessibility
+     5. Header action buttons       (notification / settings, from your CSS)
+
+   Colours follow the rest of the tracker: indigo accent (#4f46e5), soft grey
+   borders, rounded 12px controls, small uppercase form labels.
+   Your own CSS variables are respected when they exist:
+     --settings-card-bg, --settings-heading, --border-color, --hover-background
+   ========================================================================== */
+
+/* ---------- 1. Visibility ---------- */
+.hidden { display: none !important; }
+
+/* ---------- Design tokens (scoped to the modal) ---------- */
+#settings-section {
+  --st-card: var(--settings-card-bg, #fff);
+  --st-heading: var(--settings-heading, #172033);
+  --st-text: #344054;
+  --st-muted: #64748b;
+  --st-line: #e8edf4;
+  --st-border: #d6deea;
+  --st-frame: var(--border-color, #e2e8f0);
+  --st-accent: #4f46e5;
+  --st-accent-dark: #4338ca;
+  --st-accent-soft: #eef2ff;
+  --st-danger: #b91c1c;
+  --st-pad: 28px;
+  --st-width: 720px;
+}
+
+/* ---------- 2. Modal frame ---------- */
+#settings-section {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  background: rgb(15 23 42 / 58%);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .25s ease, visibility .25s ease;
+}
+#settings-section.hidden { display: none !important; }
+#settings-section.settings-open {
+  display: flex !important;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Heading card (top half of the dialog) */
+#settings-section .section-header {
+  position: relative;
+  z-index: 1;               /* keeps the panel's shadow from bleeding over the heading */
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: var(--st-width);
+  box-sizing: border-box;
+  margin-top: auto;
+  padding: 24px var(--st-pad) 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--st-card);
+  border: 1px solid var(--st-frame);
+  border-bottom: 0;
+  border-radius: 18px 18px 0 0;
+}
+#settings-section .section-header h2 {
+  margin: 0;
+  color: var(--st-heading);
+  font-size: 1.5rem;
+  letter-spacing: -.01em;
+}
+#settings-section .section-header p {
+  margin: 0;
+  color: var(--st-muted);
+  line-height: 1.5;
+  font-size: .95rem;
+}
+
+/* Content card (bottom half). This is the ONLY scrolling area. */
+#settings-section .settings-panel.st {
+  flex: 0 1 auto;
+  width: 100%;
+  max-width: var(--st-width);
+  min-height: 0;
+  box-sizing: border-box;
+  margin-bottom: auto;
+  padding: 0 var(--st-pad);
+  background: var(--st-card);
+  border: 1px solid var(--st-frame);
+  border-top: 0;
+  border-radius: 0 0 18px 18px;
+  box-shadow: 0 24px 80px rgb(0 0 0 / 24%);
+  animation: settingsCardIn .25s ease both;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  max-height: calc(100vh - 190px);
+  max-height: calc(100dvh - 190px);
+}
+#settings-section .settings-panel.st *,
+#settings-section .settings-panel.st *::before,
+#settings-section .settings-panel.st *::after { box-sizing: border-box; }
+
+/* ---------- 3a. Tabs (stay visible while the content scrolls) ---------- */
+#settings-section .st-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  gap: 2px;
+  margin: 0 calc(var(--st-pad) * -1) 22px;
+  padding: 4px var(--st-pad) 0;
+  background: var(--st-card);
+  border-bottom: 1px solid var(--st-line);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+#settings-section .st-tabs::-webkit-scrollbar { display: none; }
+
+#settings-section .st-tab {
+  flex: none;
+  margin: 0 0 -1px;
+  padding: 12px 14px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--st-muted);
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color .15s ease, border-color .15s ease, background-color .15s ease;
+}
+#settings-section .st-tab:hover { color: var(--st-heading); background: #f8fafc; }
+#settings-section .st-tab[aria-selected="true"] {
+  color: var(--st-accent);
+  border-bottom-color: var(--st-accent);
+  background: transparent;
+}
+#settings-section .st-tab:focus-visible {
+  outline: 3px solid rgb(79 70 229 / 35%);
+  outline-offset: -3px;
+  border-radius: 8px;
+}
+#settings-section .st-panel[hidden] { display: none; }
+
+/* ---------- 3b. Headings and helper text ---------- */
+#settings-section .settings-panel.st h3 {
+  margin: 26px 0 12px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--st-line);
+  color: var(--st-heading);
+  font-size: 1rem;
+  font-weight: 700;
+}
+#settings-section .settings-panel.st .st-panel > h3:first-child { margin-top: 0; }
+
+#settings-section .st-help {
+  margin: 0 0 14px;
+  color: var(--st-muted);
+  font-size: .88rem;
+  line-height: 1.55;
+}
+#settings-section .st-hint {
+  display: block;
+  margin-top: 6px;
+  color: var(--st-muted);
+  font-size: .78rem;
+}
+#settings-section .st-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- 3c. Fields ---------- */
+#settings-section .st-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 16px;
+}
+#settings-section .st-field { margin: 0 0 14px; min-width: 0; }
+
+/* Small uppercase labels – same style as the "Add Application" form */
+#settings-section .st-field label {
+  display: block;
+  margin: 0 0 7px;
+  color: #475569;
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+#settings-section .st-field input,
+#settings-section .st-field select {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 10px 13px;
+  border: 1px solid var(--st-border);
+  border-radius: 12px;
+  background: #fff;
+  color: #172033;
+  font: inherit;
+  font-size: .94rem;
+  outline: 0;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+#settings-section .st-field input::placeholder { color: #94a3b8; }
+#settings-section .st-field input:focus,
+#settings-section .st-field select:focus {
+  border-color: var(--st-accent);
+  box-shadow: 0 0 0 3px rgb(79 70 229 / 15%);
+}
+#settings-section .st-field input[readonly] { background: #f1f5f9; color: var(--st-muted); cursor: default; }
+#settings-section .st-field input[aria-invalid="true"] { border-color: var(--st-danger); }
+
+/* Quick keyword chips */
+#settings-section .st-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+#settings-section .st-chip {
+  margin: 0;
+  padding: 6px 12px;
+  border: 1px solid #dfe5ff;
+  border-radius: 999px;
+  background: var(--st-accent-soft);
+  color: #3730a3;
+  font: inherit;
+  font-size: .8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+#settings-section .st-chip:hover { background: var(--st-accent); border-color: var(--st-accent); color: #fff; }
+#settings-section .st-chip:focus-visible { outline: 3px solid rgb(79 70 229 / 35%); outline-offset: 2px; }
+
+/* ---------- 3d. Switch rows (also used for the notifications checkbox) ---------- */
+#settings-section .settings-panel.st .st-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 8px 0 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--st-line);
+  border-radius: 14px;
+  background: #f8fafc;
+  color: var(--st-text);
+  cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+#settings-section .st-switch:hover { border-color: #c7d2fe; background: #f5f7ff; }
+#settings-section .st-switch > span { display: block; min-width: 0; }
+#settings-section .st-switch strong { display: block; color: var(--st-heading); font-size: .93rem; font-weight: 600; }
+#settings-section .st-switch small { display: block; margin-top: 2px; color: var(--st-muted); font-size: .8rem; line-height: 1.4; }
+
+#settings-section .settings-panel.st .st-switch input {
+  flex: none;
+  position: relative;
+  width: 44px;
+  height: 26px;
+  margin: 0;
+  border-radius: 999px;
+  background: #cbd5e1;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: background-color .15s ease;
+}
+#settings-section .st-switch input::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 30%);
+  transition: transform .15s ease;
+}
+#settings-section .st-switch input:checked { background: var(--st-accent); }
+#settings-section .st-switch input:checked::after { transform: translateX(18px); }
+#settings-section .st-switch input:focus-visible { outline: 3px solid rgb(79 70 229 / 40%); outline-offset: 2px; }
+
+/* ---------- 3e. Button rows and danger zone ---------- */
+#settings-section .st-btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 4px 0 8px; }
+#settings-section .st-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+#settings-section .st-row .st-help { margin: 0; }
+
+#settings-section .st-btn-danger {
+  margin: 0;
+  min-height: 42px;
+  padding: 10px 18px;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  background: #fef2f2;
+  color: var(--st-danger);
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+#settings-section .st-btn-danger:hover { background: #dc2626; border-color: #dc2626; color: #fff; }
+#settings-section .st-btn-danger:focus-visible { outline: 3px solid rgb(220 38 38 / 35%); outline-offset: 2px; }
+
+#settings-section .st-danger {
+  margin-top: 28px;
+  padding: 16px 18px 10px;
+  border: 1px solid #fecaca;
+  border-radius: 14px;
+  background: #fffafa;
+}
+#settings-section .settings-panel.st .st-danger h3 {
+  margin-top: 0;
+  border-bottom-color: #fde2e2;
+  color: var(--st-danger);
+}
+
+/* ---------- 3f. Sticky footer (Save / Reset always visible) ---------- */
+#settings-section .st-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 26px calc(var(--st-pad) * -1) 0;
+  padding: 14px var(--st-pad) 16px;
+  background: var(--st-card);
+  border-top: 1px solid var(--st-line);
+}
+#settings-section .st-footer #settings-status {
+  flex: 1 1 180px;
+  min-height: 20px;
+  margin: 0;
+  color: var(--st-muted);
+  font-size: .88rem;
+}
+#settings-section .st-footer #settings-status:empty { display: none; }
+#settings-section .st-footer #settings-status.is-ok { color: #18794e; }
+#settings-section .st-footer #settings-status.is-error { color: var(--st-danger); }
+
+#settings-section .st-footer .settings-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 10px;
+  margin: 0 0 0 auto;      /* always on the right, even without a status message */
+}
+#settings-section .st-footer .settings-actions button {
+  min-height: 42px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .15s ease, filter .15s ease;
+}
+#settings-section .st-footer .settings-actions button:hover { filter: brightness(.96); transform: translateY(-1px); }
+#settings-section .st-footer .settings-actions button:focus-visible { outline: 3px solid #93b4ff; outline-offset: 3px; }
+
+/* Smaller buttons inside the panel use the tracker's own button look */
+#settings-section .st-btns .secondary-btn { min-height: 42px; border-radius: 10px; }
+
+/* ---------- Animation ---------- */
+@keyframes settingsCardIn {
+  from { opacity: 0; transform: translateY(12px) scale(.985); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ---------- 4. Responsive ---------- */
+@media (max-width: 640px) {
+  #settings-section { padding: 12px; --st-pad: 18px; }
+  #settings-section .section-header { padding-top: 20px; }
+  #settings-section .section-header h2 { font-size: 1.25rem; }
+  #settings-section .settings-panel.st { max-height: calc(100vh - 150px); max-height: calc(100dvh - 150px); }
+  #settings-section .st-grid { grid-template-columns: 1fr; }
+  #settings-section .st-tab { padding: 12px 11px; font-size: .86rem; }
+  #settings-section .st-footer { flex-direction: column; align-items: stretch; gap: 8px; }
+  #settings-section .st-footer #settings-status { flex: 0 0 auto; min-height: 0; }
+  #settings-section .st-footer .settings-actions button { flex: 1; }
+  #settings-section .st-row { align-items: flex-start; }
+}
+
+/* ---------- Accessibility ---------- */
+@media (prefers-reduced-motion: reduce) {
+  #settings-section,
+  #settings-section .settings-panel,
+  #settings-section .st-tab,
+  #settings-section .st-switch,
+  #settings-section .st-switch input::after,
+  .settings-header-btn { animation: none; transition: none; }
+}
+
+/* ==========================================================================
+   5. Header action buttons (notification + settings)  – unchanged from yours
+   ========================================================================== */
+.settings-header-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 15px;
+  border: 1px solid var(--border-color, #d9e2ef);
+  border-radius: 10px;
+  background: var(--settings-card-bg, #fff);
+  color: var(--text-color, #263449);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+.settings-header-btn:hover { background: var(--hover-background, #f1f5fb); border-color: var(--primary-color, #b9c9e2); }
+.settings-header-btn:focus-visible { outline: 3px solid #93b4ff; outline-offset: 3px; }
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-shrink: 0;
+  position: relative;
+}
+.header-actions > #notification-btn,
+.header-actions > #settings-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
+  color: #4c51bf;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 5%);
+  transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.header-actions > #notification-btn svg,
+.header-actions > #settings-btn svg { width: 22px; height: 22px; flex-shrink: 0; }
+.header-actions > #notification-btn:hover,
+.header-actions > #settings-btn:hover { background: #f8fafc; border-color: #c7d2fe; }
+.header-actions > #notification-btn:focus-visible,
+.header-actions > #settings-btn:focus-visible { outline: 3px solid rgb(99 102 241 / 30%); outline-offset: 2px; }

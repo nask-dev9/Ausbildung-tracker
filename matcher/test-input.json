@@ -1,0 +1,32 @@
+
+{
+  "candidate": {
+    "skills": ["C++", "HTML", "CSS"],
+    "preferredFields": ["Anwendungsentwicklung"],
+    "germanLevel": "B2",
+    "preferredLocations": ["München"],
+    "educationLevel": "Mittlere Reife"
+  },
+  "jobs": [
+    {
+      "id": "job-1",
+      "title": "Fachinformatiker Anwendungsentwicklung",
+      "company": "Siemens",
+      "field": "Anwendungsentwicklung",
+      "location": "München",
+      "requiredSkills": ["C++", "HTML", "JavaScript"],
+      "requiredGermanLevel": "B1",
+      "requiredEducation": "Mittlere Reife"
+    },
+    {
+      "id": "job-2",
+      "title": "Fachinformatiker Systemintegration",
+      "company": "Example Company",
+      "field": "Systemintegration",
+      "location": "Berlin",
+      "requiredSkills": ["Linux", "Networking"],
+      "requiredGermanLevel": "C1",
+      "requiredEducation": "Abitur"
+    }
+  ]
+}

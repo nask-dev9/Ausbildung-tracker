@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ausbildung Application Tracker</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="dashboard.css" />
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="Foot.css"/>
+  <link rel="stylesheet" href="home.css" />
+
+
+  <link rel="stylesheet" href="login.css"/>
+   <link rel="stylesheet" href="settings.css"/>
+
+   <link rel="stylesheet" href="candidate-profile.css" />
+ <link rel="stylesheet" href="settingProfil.css" />
+
+
+
+
+
+  <link rel="stylesheet" href="auth-menu.css">
+  <link rel="stylesheet" href="prefer.css">
+</head>
+<body>
+
+
+<button
+  id="sb-toggle"
+  class="sb-toggle"
+  type="button"
+  title="Toggle Sidebar"
+  aria-label="Collapse sidebar"
+  aria-expanded="true"
+  aria-controls="sidebar">
+
+  <!-- Sidebar toggle icon -->
+  <svg
+    class="sidebar-toggle-icon"
+    width="21"
+    height="21"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true">
+
+    <rect x="3" y="4" width="18" height="16" rx="2"/>
+    <path class="sidebar-divider" d="M9 4v16"/>
+  </svg>
+
+  <!-- Ausbildung logo -->
+  <svg
+    class="sb-logo"
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true">
+
+    <path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/>
+    <rect x="5" y="6" width="14" height="15" rx="2"/>
+    <path d="M9 12l2 2 4-4"/>
+  </svg>
+
+</button>
+
+
+<!-- Existing header starts here -->
+
+
+<header class="app-header">
+
+
+  <div class="header-content">
+
+    <div class="header-top">
+
+      <!-- Application icon -->
+      <div class="header-icon-badge" aria-hidden="true">
+        <svg
+          width="26"
+          height="26"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/>
+          <rect x="5" y="6" width="14" height="15" rx="2"/>
+          <path d="M9 12l2 2 4-4"/>
+        </svg>
+      </div>
+
+      <!-- Application title -->
+      <div class="header-title-area">
+        <div class="header-eyebrow">
+          AUSBILDUNG · APPLICATION MANAGEMENT
+        </div>
+
+        <h1>Ausbildung Application Tracker</h1>
+
+        <p class="subtitle">
+          Keep every application organized, stay on top of deadlines,
+          and move one step closer to your Ausbildung contract.
+        </p>
+      </div>
+
+      <!-- Header action buttons and notification panel -->
+      <div class="header-actions">
+
+
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+  <svg class="icon-sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  <svg class="icon-moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+</button>
+        <!-- Notification button -->
+        <button
+          id="notification-btn"
+          class="notification-btn"
+          type="button"
+          aria-label="Open notifications"
+          aria-expanded="false"
+          aria-controls="notification-panel"
+          title="Notification">
+
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+            <path d="M10 21h4"/>
+          </svg>
+
+          <span
+            id="notification-count"
+            class="notification-count hidden">0</span>
+        </button>
+
+
+
+        <!-- Notification panel -->
+        <div
+          id="notification-panel"
+          class="notification-panel hidden">
+
+          <div class="notification-panel-header">
+            <div>
+              <strong>Notifications</strong>
+              <span id="notification-panel-count">0 unread</span>
+            </div>
+
+            <button
+              id="mark-notifications-read"
+              class="notification-clear-btn"
+              type="button">
+              Mark all read
+            </button>
+          </div>
+
+          <div id="notification-list" class="notification-list">
+            <div class="notification-empty">
+              No notifications yet.
+            </div>
+          </div>
+
+          <div class="notification-panel-footer">
+            <button
+              id="enable-browser-notifications"
+              class="secondary-btn"
+              type="button">
+              🔔 Enable Browser Notifications
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Main navigation -->
+    <nav class="main-nav" aria-label="Main navigation">
+
+<div class="nav-links">
+  <a href="home.html" class="nav-link active">Home</a>
+
+  <div class="nav-dropdown">
+    <button class="nav-dropdown-btn" type="button">
+      Jobs <span>▾</span>
+    </button>
+    <div class="nav-dropdown-menu">
+      <a href="#job-search">Find Jobs</a>
+      <a href="#saved-jobs">Saved Jobs</a>
+      <a href="#recently-viewed">Recently Viewed</a>
+      <a href="#job-alerts">Job Alerts</a>
+      <a href="#job-comparison">Compare Jobs</a>
+    </div>
+  </div>
+
+  <div class="nav-dropdown">
+    <button class="nav-dropdown-btn" type="button">
+      Applications <span>▾</span>
+    </button>
+    <div class="nav-dropdown-menu">
+      <a href="#my-applications">My Applications</a>
+      <a href="readiness.html">Readiness Center</a>
+     <a href="#analytics-section" data-section="analytics-section">Analytics</a>
+     <a href="Assistant.html"> AI Assistant </a>
+      <a href="#deadlines">Deadlines</a>
+
+    </div>
+  </div>
+
+  <div class="nav-dropdown">
+    <button class="nav-dropdown-btn" type="button">
+      Tools <span>▾</span>
+    </button>
+    <div class="nav-dropdown-menu">
+
+
+      <a href="#data-quality-section">Data Quality</a>
+      <a href="#backup-restore">Backup &amp; Restore</a>
+      <a href="#company-breakdown">Companies</a>
+    </div>
+  </div>
+
+  <a href="settings.html" class="nav-link">Settings</a>
+</div>
+
+    </nav>
+
+  </div>
+</header>
+
+
+
+
+  <main>
+
+
+
+<!-- ===== HOME WELCOME SECTION (added) =====
+     Paste right after the opening <main> tag. -->
+<section id="home" class="hp" aria-labelledby="hp-title">
+
+  <div class="hp-hero">
+    <div>
+      <span class="hp-eyebrow">Welcome · IT Ausbildung</span>
+      <h2 class="hp-title" id="hp-title">
+        Find your IT Ausbildung.<br>
+        <span>Track every step to the contract.</span>
+      </h2>
+      <p class="hp-lead">
+        Search current openings from the Bundesagentur für Arbeit, save the ones you like,
+        and keep every application and deadline in one place.
+      </p>
+
+      <form class="hp-search" id="hp-search-form" role="search">
+        <span aria-hidden="true">🔍</span>
+        <input id="hp-search-input" type="text"
+               placeholder="Search title or keywords..."
+               aria-label="Search IT Ausbildung jobs">
+        <button type="submit">Search</button>
+      </form>
+
+      <div class="hp-actions">
+        <a class="hp-btn hp-btn-dark" href="#job-search" data-hp-goto="job-search">Browse all jobs</a>
+        <a class="hp-btn hp-btn-ghost" href="#company" data-hp-goto="company">➕ Add an application</a>
+      </div>
+    </div>
+
+    <aside class="hp-fields" aria-label="Browse by IT field">
+      <h3>Browse by IT field</h3>
+      <p>Pick a profession to filter the job list.</p>
+      <div class="hp-chips">
+        <button type="button" class="hp-chip" data-hp-field="Anwendungsentwicklung">Anwendungsentwicklung</button>
+        <button type="button" class="hp-chip" data-hp-field="Systemintegration">Systemintegration</button>
+        <button type="button" class="hp-chip" data-hp-field="IT-System-Elektroniker">IT-System-Elektroniker</button>
+        <button type="button" class="hp-chip" data-hp-field="Daten- und Prozessanalyse">Daten- und Prozessanalyse</button>
+        <button type="button" class="hp-chip" data-hp-field="Digitale Vernetzung">Digitale Vernetzung</button>
+        <button type="button" class="hp-chip" data-hp-field="Digitalisierungsmanagement">Digitalisierungsmanagement</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="hp-section">
+    <div class="hp-head">
+      <span class="hp-eyebrow">Features</span>
+      <h3>Everything for your Ausbildung search</h3>
+      <p>One place to find jobs, track applications and stay on top of every deadline.</p>
+    </div>
+    <div class="hp-grid">
+      <article class="hp-card"><div class="hp-ico">🏛️</div><h4>Live job search</h4><p>Current IT Ausbildung openings from the Bundesagentur für Arbeit, filtered by field, city and start year.</p></article>
+      <article class="hp-card"><div class="hp-ico">⭐</div><h4>Save &amp; compare</h4><p>Save jobs for later and compare them side by side before you decide where to apply.</p></article>
+      <article class="hp-card"><div class="hp-ico">📋</div><h4>Application tracker</h4><p>Log every application with status, dates and notes: Applied, Interview, Offer or Rejected.</p></article>
+      <article class="hp-card"><div class="hp-ico">⏰</div><h4>Deadlines &amp; alerts</h4><p>See upcoming deadlines and create job alerts with browser notifications.</p></article>
+      <article class="hp-card"><div class="hp-ico">📊</div><h4>Analytics</h4><p>Interview, offer and rejection rates, plus applications per month and per company.</p></article>
+      <article class="hp-card"><div class="hp-ico">💾</div><h4>Export &amp; backup</h4><p>Export your applications and keep a backup file you can restore at any time.</p></article>
+    </div>
+  </div>
+
+  <div class="hp-section">
+    <div class="hp-head">
+      <span class="hp-eyebrow">How it works</span>
+      <h3>From search to Vertrag in four steps</h3>
+    </div>
+    <ol class="hp-steps">
+      <li class="hp-step"><h4>Search</h4><p>Find IT Ausbildung openings that match your field and city.</p></li>
+      <li class="hp-step"><h4>Save &amp; compare</h4><p>Keep your favourites and compare them before applying.</p></li>
+      <li class="hp-step"><h4>Track</h4><p>Add each application and follow it from Beworben to Interview.</p></li>
+      <li class="hp-step"><h4>Zusage &amp; Vertrag</h4><p>Stay on top of deadlines until you sign your contract.</p></li>
+    </ol>
+  </div>
+
+  <div class="hp-divider">Your dashboard</div>
+</section>
+<!-- ===== END HOME WELCOME SECTION ===== -->
+
+    <!--  -->
+
+<section id="analytics-section" class="content-section hidden">
+  <div class="section-header">
+    <h2>📊 Application Analytics</h2>
+    <button type="button" id="close-analytics"
+        aria-label="Close analytics">
+  &times;
+   </button>
+  </div>
+
+  <div class="analytics-summary-grid">
+    <div class="analytics-card">
+      <h3>Total Applications</h3>
+      <p id="analytics-total">0</p>
+    </div>
+
+    <div class="analytics-card">
+      <h3>Interview Rate</h3>
+      <p id="analytics-interview-rate">0%</p>
+    </div>
+
+    <div class="analytics-card">
+      <h3>Offer Rate</h3>
+      <p id="analytics-offer-rate">0%</p>
+    </div>
+
+    <div class="analytics-card">
+      <h3>Rejection Rate</h3>
+      <p id="analytics-rejection-rate">0%</p>
+    </div>
+  </div>
+
+  <div class="analytics-panel">
+    <h3>Applications by Month</h3>
+    <div id="analytics-monthly-chart"></div>
+  </div>
+
+  <div class="analytics-panel">
+    <h3>Company Outcomes</h3>
+    <div id="analytics-company-table"></div>
+  </div>
+</section>
+
+     <!-- //////////////////  DASHBOARD //////// -->
+
+    <section class="dashboard">
+  <div class="stat-card">
+    <h3>Total</h3>
+    <p id="total-count">0</p>
+  </div>
+
+  <div class="stat-card">
+    <h3>Applied</h3>
+    <p id="applied-count">0</p>
+  </div>
+
+  <div class="stat-card">
+    <h3>Interview</h3>
+    <p id="interview-count">0</p>
+  </div>
+
+  <div class="stat-card">
+    <h3>Offer</h3>
+    <p id="offer-count">0</p>
+  </div>
+
+  <div class="stat-card">
+    <h3>Rejected</h3>
+    <p id="rejected-count">0</p>
+  </div>
+</section>
+
+<!-- NEW -->
+
+
+
+
+    <section class="card job-search-card">
+  <div class="card-header">
+    <div class="title-group">
+      <h2>IT Ausbildung Jobs</h2>
+
+      <!-- Clickable Trigger Button -->
+      <button type="button" id="toggle-quality-btn" class="quality-toggle-btn">
+        <span>Job Data Quality</span>
+      </button>
+    </div>
+
+
+    <!-- Data Quality Card Modal Overlay -->
+    <div id="data-quality-overlay" class="quality-overlay hidden">
+      <section id="data-quality-section" class="dashboard-section">
+        <button type="button" id="close-quality-btn" class="close-card-btn" aria-label="Close">&times;</button>
+
+        <h2>Job Data Quality</h2>
+        <p class="section-description">
+          Check job listings for missing information and duplicate entries.
+        </p>
+
+        <div class="quality-card">
+        <h3>Quality Score</h3>
+          <p id="quality-score">—</p>
+         </div>
+
+        <br>
+
+      <div class="quality-filter-bar">
+  <div class="quality-filter-group">
+    <label for="quality-issue-filter">Show issues:</label>
+    <select id="quality-issue-filter">
+      <option value="all">All issues</option>
+      <option value="missing">Missing information</option>
+      <option value="duplicate">Possible duplicates</option>
+      <option value="invalid-date">Invalid dates</option>
+    </select>
+  </div>
+
+  <button type="button" id="export-quality-csv" class="icon-download-btn" title="Export Quality Report (CSV)" aria-label="Export Quality Report (CSV)">
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+      <polyline points="7 10 12 15 17 10"></polyline>
+      <line x1="12" y1="15" x2="12" y2="3"></line>
+    </svg>
+  </button>
+</div>
+
+
+
+
+
+        <div class="quality-summary">
+          <div class="quality-card">
+            <h3>Jobs Checked</h3>
+            <p id="quality-jobs-checked">0</p>
+          </div>
+
+
+
+        <div class="quality-card">
+           <h3>Invalid Dates</h3>
+        <p id="quality-invalid-date-count">0</p>
+         </div>
+
+
+
+          <div class="quality-card">
+            <h3>Missing Information</h3>
+            <p id="quality-missing-count">0</p>
+          </div>
+
+          <div class="quality-card">
+            <h3>Possible Duplicates</h3>
+            <p id="quality-duplicate-count">0</p>
+          </div>
+        </div>
+
+        <button type="button" id="run-quality-check">
+          Run Quality Check
+        </button>
+
+
+
+        <div id="quality-report" aria-live="polite">
+          <p>Run a check to review your job listings.</p>
+        </div>
+
+
+        <div id="quality-check-summary" aria-live="polite">
+       No quality check has been recorded yet.
+        </div>
+
+      </section>
+    </div>
+
+  </div>
+
+
+
+  <div class="filter-bar">
+    <!-- Search Input -->
+    <div class="input-wrapper search-wrapper">
+      <span class="input-icon">🔍</span>
+      <input type="text" id="job-search" placeholder="Search title or keywords..." />
+    </div>
+
+    <button id="job-search-btn" class="job-search-btn">
+      Search
+    </button>
+
+    <!-- Field Select -->
+    <div class="input-wrapper">
+      <span class="input-icon">💼</span>
+      <select id="field-filter">
+        <option value="">All IT Fields</option>
+        <option value="Anwendungsentwicklung">Anwendungsentwicklung</option>
+        <option value="Systemintegration">Systemintegration</option>
+        <option value="IT-System-Elektroniker">IT-System-Elektroniker</option>
+        <option value="Daten- und Prozessanalyse">Daten- und Prozessanalyse</option>
+        <option value="Digitale Vernetzung">Digitale Vernetzung</option>
+        <option value="Digitalisierungsmanagement">Digitalisierungsmanagement</option>
+      </select>
+    </div>
+
+    <!-- Location Input -->
+    <div class="input-wrapper">
+      <span class="input-icon">📍</span>
+      <input type="text" id="location-filter" placeholder="e.g. Berlin" />
+    </div>
+
+    <!-- Year Select -->
+    <div class="input-wrapper">
+      <span class="input-icon">📅</span>
+      <select id="year-filter">
+        <option value="">All Start Years</option>
+        <option value="2026">2026</option>
+        <option value="2027">2027</option>
+        <option value="2028">2028</option>
+      </select>
+    </div>
+
+    <!-- SOURCE OF ALL JOBS -->
+    <div class="input-wrapper">
+      <span class="input-icon">🌐</span>
+      <select id="job-source">
+        <option value="all">All Sources</option>
+        <option value="BA">🏛️ Bundesagentur für Arbeit</option>
+        <option value="AUSBILDUNG">🎓 Ausbildungssuche</option>
+      </select>
+    </div>
+
+    <!-- SORT -->
+    <div class="input-wrapper">
+      <select id="job-sort">
+        <option value="default">Sort: Default</option>
+        <option value="newest">Newest Published</option>
+        <option value="oldest">Oldest Published</option>
+        <option value="start-date">Earliest Start Date</option>
+      </select>
+    </div>
+
+    <!-- Clear filter -->
+    <button id="clear-job-filters" class="secondary-btn">
+      Clear Filters
+    </button>
+  </div> <!-- Filter-bar properly closed here -->
+
+  <!-- RECENT SEARCHES -->
+  <div id="recent-searches" class="recent-searches hidden">
+    <div class="recent-searches-header">
+      <strong>Recent Searches</strong>
+      <button id="clear-recent-searches" class="secondary-btn" type="button">
+        Clear
+      </button>
+    </div>
+    <div id="recent-searches-list"></div>
+  </div>
+<!-- ///////////   CHANGES ADD FOR PROFILE ////////// -->
+
+<!-- CANDIDATE MATCH PROFILE -->
+<section id="candidate-profile-section" class="card candidate-profile-card hidden" >
+  <div class="candidate-profile-heading">
+    <div>
+      <h2>My Match Profile</h2>
+      <p>
+        Add your skills and preferences to prepare for Ausbildung matching.
+        You can update this profile at any time.
+      </p>
+    </div>
+    <span id="candidate-profile-status" role="status" aria-live="polite">
+      Loading profile...
+    </span>
+  </div>
+
+  <form id="candidate-profile-form">
+    <fieldset id="candidate-profile-fields">
+      <div class="candidate-profile-grid">
+
+        <div class="candidate-profile-field">
+          <label for="candidate-skills">Your skills</label>
+          <textarea
+            id="candidate-skills"
+            rows="3"
+            placeholder="C++, HTML, CSS, JavaScript, Linux"
+          ></textarea>
+          <small>Separate skills with commas.</small>
+        </div>
+
+        <div class="candidate-profile-field">
+          <label for="candidate-fields">Preferred Ausbildung fields</label>
+          <textarea
+            id="candidate-fields"
+            rows="3"
+            placeholder="Anwendungsentwicklung, Systemintegration"
+          ></textarea>
+          <small>For example: Anwendungsentwicklung or Systemintegration.</small>
+        </div>
+
+        <div class="candidate-profile-field">
+          <label for="candidate-german">German language level</label>
+          <select id="candidate-german">
+            <option value="">Not specified</option>
+            <option value="A1">A1</option>
+            <option value="A2">A2</option>
+            <option value="B1">B1</option>
+            <option value="B2">B2</option>
+            <option value="C1">C1</option>
+            <option value="C2">C2</option>
+          </select>
+        </div>
+
+        <div class="candidate-profile-field">
+          <label for="candidate-education">Education level</label>
+          <select id="candidate-education">
+            <option value="">Not specified</option>
+            <option value="Hauptschulabschluss">Hauptschulabschluss</option>
+            <option value="Mittlere Reife">Mittlere Reife</option>
+            <option value="Fachhochschulreife">Fachhochschulreife</option>
+            <option value="Abitur">Abitur</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="candidate-profile-field candidate-profile-full">
+          <label for="candidate-locations">Preferred locations</label>
+          <input
+         type="text"
+       id="candidate-location-search"
+       placeholder="Search German cities..."
+      autocomplete="off"
+       aria-label="Search suggested German cities"
+     >
+        <div
+         id="candidate-location-suggestions"
+      class="candidate-location-suggestions"
+     role="listbox"
+      ></div>
+          <textarea
+            id="candidate-locations"
+            rows="2"
+            placeholder="Berlin, Hamburg, München"
+          ></textarea>
+          <small>Separate cities with commas.</small>
+        </div>
+
+      </div>
+
+      <div class="candidate-profile-actions">
+        <button type="submit" class="primary-btn">
+          Save Match Profile
+        </button>
+
+        <button
+          type="button"
+          id="candidate-profile-clear"
+          class="secondary-btn"
+        >
+          Clear Profile
+        </button>
+
+        <button type="button" id="candidate-profile-close" class="secondary-btn">Cancel</button>
+
+      </div>
+    </fieldset>
+  </form>
+</section>
+
+
+
+
+
+<!-- RESULTS SECTION -->
+<section class="card jobs-results-card">
+  <div class="jobs-result-header">
+    <div class="result-title-group">
+      <h3>Available Positions</h3>
+      <span id="jobs-result-count" class="result-count-badge">0 positions found</span>
+    </div>
+  </div>
+
+
+  <div id="job-list" class="job-list">
+    <p class="empty-state">Loading jobs...</p>
+  </div>
+
+  <div class="jobs-load-more-container">
+    <button id="load-more-jobs" class="load-more-btn">
+      Load More Jobs
+    </button>
+    <p id="load-more-status" class="load-more-status"></p>
+  </div>
+<!-- </section> -->
+
+
+<!-- JOB COMPARISON -->
+<section id="job-comparison-section" class="content-section hidden">
+  <div class="section-header">
+    <h2>Compare Jobs</h2>
+    <button id="clear-job-comparison" class="secondary-btn" type="button">
+      Clear
+    </button>
+  </div>
+  <div id="job-comparison-container"></div>
+</section>
+
+<!-- COMPANY PROFILE -->
+<section id="company-profile-section" class="content-section hidden">
+  <div class="section-header">
+    <button id="back-to-jobs-from-company" class="secondary-btn" type="button">
+      ← Back to Jobs
+    </button>
+    <h2 id="company-profile-name">Company</h2>
+  </div>
+
+  <div id="company-profile-summary"></div>
+
+  <h3>Ausbildung Jobs</h3>
+  <div id="company-profile-jobs" class="jobs-grid"></div>
+
+  <h3>My Applications</h3>
+  <div id="company-profile-applications"></div>
+</section>
+
+<!-- MORE SOURCES -->
+<section class="more-sources">
+  <div class="sources-header">
+    <span class="badge-icon">🌐</span>
+    <h2>More Ausbildung Opportunities</h2>
+    <p>Find more Ausbildung positions on these trusted portals.</p>
+  </div>
+
+  <div class="source-links">
+    <a href="https://www.ausbildung.de/aktuelle-ausbildungsplaetze/" target="_blank" rel="noopener noreferrer" class="source-card">
+      <div class="source-info">
+        <span class="source-title">Ausbildung.de</span>
+        <span class="source-sub">Explore thousands of active listings</span>
+      </div>
+      <span class="arrow-icon">↗</span>
+    </a>
+
+    <a href="https://www.azubiyo.de/ausbildung/" target="_blank" rel="noopener noreferrer" class="source-card">
+      <div class="source-info">
+        <span class="source-title">Azubiyo</span>
+        <span class="source-sub">Matching portal & career opportunities</span>
+      </div>
+      <span class="arrow-icon">↗</span>
+    </a>
+  </div>
+</section>
+</section>
+</section>
+
+
+
+
+<section class="card form-card" id="application-form-section">
+  <div class="card-header">
+    <div>
+      <h2 id="application-form-title">New Application</h2>
+      <p class="section-subtitle">
+        Record employer details, Ausbildung requirements and application progress.
+      </p>
+    </div>
+    <span class="badge-action">Ausbildung Tracker</span>
+  </div>
+
+  <form id="app-form">
+    <input type="hidden" id="application-id" value="">
+
+    <div class="form-section">
+      <h3>🏢 Employer Information</h3>
+      <p class="section-help">Company and recruitment contact details.</p>
+
+      <div class="form-grid-2x">
+        <div class="form-row">
+          <label for="company">Company Name *</label>
+          <input id="company" type="text" required maxlength="200"
+                 placeholder="e.g. Bechtle GmbH">
+        </div>
+
+        <div class="form-row">
+          <label for="company-website">Company Website</label>
+          <input id="company-website" type="url"
+                 placeholder="https://company.de">
+        </div>
+
+        <div class="form-row">
+          <label for="contact-person">HR Contact Person</label>
+          <input id="contact-person" type="text"
+                 placeholder="Recruiter or HR manager">
+        </div>
+
+        <div class="form-row">
+          <label for="contact-email">HR Email</label>
+          <input id="contact-email" type="email"
+                 placeholder="recruiting@company.de">
+        </div>
+
+        <div class="form-row">
+          <label for="contact-phone">Contact Phone</label>
+          <input id="contact-phone" type="tel" placeholder="+49 ...">
+        </div>
+
+        <div class="form-row">
+          <label for="company-location">Company Location</label>
+          <input id="company-location" type="text"
+                 placeholder="City, postcode, Germany">
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3>💻 Ausbildung Position</h3>
+      <p class="section-help">Details about the training opportunity.</p>
+
+      <div class="form-grid-2x">
+        <div class="form-row">
+          <label for="role">Job Title *</label>
+          <input id="role" type="text" required maxlength="200"
+                 placeholder="Fachinformatiker für Anwendungsentwicklung">
+        </div>
+
+        <div class="form-row">
+          <label for="job-category">Ausbildung Specialization</label>
+          <select id="job-category">
+            <option value="">Select specialization</option>
+            <option value="application-development">Fachinformatiker – Anwendungsentwicklung</option>
+            <option value="system-integration">Fachinformatiker – Systemintegration</option>
+            <option value="data-process-analysis">Fachinformatiker – Daten- und Prozessanalyse</option>
+            <option value="digital-networking">Fachinformatiker – Digitale Vernetzung</option>
+            <option value="it-system-management">Kaufmann/-frau für IT-System-Management</option>
+            <option value="digitalization-management">Kaufmann/-frau für Digitalisierungsmanagement</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="job-location">Training Location</label>
+          <input id="job-location" type="text" placeholder="Berlin, Germany">
+        </div>
+
+        <div class="form-row">
+          <label for="work-mode">Work Arrangement</label>
+          <select id="work-mode">
+            <option value="">Not specified</option>
+            <option value="onsite">On-site</option>
+            <option value="hybrid">Hybrid</option>
+            <option value="remote">Remote</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="training-start">Ausbildung Start Date</label>
+          <input id="training-start" type="date">
+        </div>
+
+        <div class="form-row">
+          <label for="training-duration">Training Duration</label>
+          <select id="training-duration">
+            <option value="">Not specified</option>
+            <option value="2">2 years</option>
+            <option value="2.5">2.5 years</option>
+            <option value="3">3 years</option>
+            <option value="3.5">3.5 years</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="job-url">Job Advertisement URL</label>
+          <input id="job-url" type="url" placeholder="https://...">
+        </div>
+
+        <div class="form-row">
+          <label for="reference-number">Job Reference Number</label>
+          <input id="reference-number" type="text" placeholder="Job ID">
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3>🎓 Employer Requirements</h3>
+      <p class="section-help">
+        Record what the employer expects from applicants.
+      </p>
+
+      <div class="form-grid-2x">
+        <div class="form-row">
+          <label for="required-education">Required Education</label>
+          <select id="required-education">
+            <option value="">Not specified</option>
+            <option value="secondary-school">Secondary school certificate</option>
+            <option value="intermediate">Intermediate school certificate</option>
+            <option value="university-entrance">University entrance qualification</option>
+            <option value="equivalent">Equivalent foreign qualification</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="german-level">Required German Level</label>
+          <select id="german-level">
+            <option value="">Not specified</option>
+            <option value="A1">A1</option>
+            <option value="A2">A2</option>
+            <option value="B1">B1</option>
+            <option value="B2">B2</option>
+            <option value="C1">C1</option>
+            <option value="C2">C2</option>
+            <option value="native">Native / equivalent</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="english-level">Required English Level</label>
+          <select id="english-level">
+            <option value="">Not specified</option>
+            <option value="basic">Basic</option>
+            <option value="intermediate">Intermediate</option>
+            <option value="fluent">Fluent</option>
+            <option value="professional">Professional</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="required-experience">Experience Required</label>
+          <select id="required-experience">
+            <option value="">Not specified</option>
+            <option value="none">No previous experience</option>
+            <option value="school-projects">School projects or personal projects</option>
+            <option value="internship">Internship or practical experience</option>
+            <option value="other">Other requirements</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="technical-skills">Technical Skills</label>
+          <textarea id="technical-skills" rows="3"
+                    placeholder="e.g. Python, Java, networking, databases"></textarea>
+        </div>
+
+        <div class="form-row">
+          <label for="other-requirements">Other Employer Requirements</label>
+          <textarea id="other-requirements" rows="3"
+                    placeholder="Grades, motivation letter, driving licence, work authorization, etc."></textarea>
+        </div>
+
+        <div class="form-row">
+          <label for="salary">Monthly Training Salary (€)</label>
+          <input id="salary" type="number" min="0" step="0.01"
+                 placeholder="e.g. 1100">
+        </div>
+
+        <div class="form-row">
+          <label for="salary-year">Salary Training Year</label>
+          <select id="salary-year">
+            <option value="">Not specified</option>
+            <option value="1">1st year</option>
+            <option value="2">2nd year</option>
+            <option value="3">3rd year</option>
+            <option value="4">4th year</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3>📄 Application Requirements</h3>
+      <p class="section-help">Documents and submission instructions.</p>
+
+      <div class="form-grid-2x">
+        <div class="form-row">
+          <label for="documents-status">Document Preparation</label>
+          <select id="documents-status">
+            <option value="">Not specified</option>
+            <option value="incomplete">Incomplete</option>
+            <option value="ready">Ready</option>
+            <option value="submitted">Submitted</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="application-channel">Application Method</label>
+          <select id="application-channel">
+            <option value="">Not specified</option>
+            <option value="company-website">Company Website</option>
+            <option value="email">Email</option>
+            <option value="job-portal">Job Portal</option>
+            <option value="linkedin">LinkedIn</option>
+            <option value="referral">Referral</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="dateApplied">Date Applied</label>
+          <input id="dateApplied" type="date">
+        </div>
+
+        <div class="form-row">
+          <label for="deadline">Application Deadline</label>
+          <input id="deadline" type="date">
+        </div>
+
+        <div class="form-row">
+          <label for="interview-date">Interview Date</label>
+          <input id="interview-date" type="date">
+        </div>
+
+        <div class="form-row">
+          <label for="follow-up-date">Follow-up Date</label>
+          <input id="follow-up-date" type="date">
+        </div>
+
+        <div class="form-row">
+          <label for="status">Application Status *</label>
+          <select id="status" required>
+            <option value="applied">Applied</option>
+            <option value="interview">Interview</option>
+            <option value="offer">Offer</option>
+            <option value="rejected">Rejected</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="next-action">Next Action</label>
+          <select id="next-action">
+            <option value="">No action planned</option>
+            <option value="prepare-documents">Prepare documents</option>
+            <option value="submit-application">Submit application</option>
+            <option value="follow-up">Follow up with HR</option>
+            <option value="prepare-interview">Prepare for interview</option>
+            <option value="review-offer">Review offer</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3>📝 Notes</h3>
+      <div class="form-row">
+        <label for="notes">Application Notes</label>
+        <textarea id="notes" rows="5"
+                  placeholder="HR conversations, interview preparation, required documents, next steps..."></textarea>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="reset" class="btn-secondary">Clear Form</button>
+      <button type="submit" class="btn-submit">+ Save Application</button>
+    </div>
+
+    <p id="application-form-message" role="status" aria-live="polite"></p>
+  </form>
+</section>
+
+
+
+
+
+
+     <section class="saved-jobs-card">
+
+            <button class="nav-tab" data-section="saved-jobs-section">
+        Saved Jobs <span id="saved-jobs-count">0</span>
+     </button>
+
+
+    <section id="saved-jobs-section" class="content-section">
+  <div class="section-header">
+    <div>
+      <h2>⭐ Saved Jobs</h2>
+      <p>Jobs you saved for later.</p>
+    </div>
+  </div>
+
+  <div id="saved-jobs-list">
+    <p class="empty-state">No saved jobs yet.</p>
+  </div>
+</section>
+
+
+<!-- JOB NOTIFICATION -->
+<section id="job-alerts-section" class="content-section">
+  <div class="section-header">
+    <h2>🔔 Job Alerts</h2>
+
+    <button
+      id="create-job-alert-btn"
+      class="primary-btn"
+      type="button"
+    >
+      + Create Alert
+    </button>
+  </div>
+
+  <div id="job-alerts-list"></div>
+</section>
+
+<br>
+
+
+<!--
+<br>
+
+PEOPLE VIEWED JOBS
+
+<section id="recently-viewed-section" class="content-section hidden">
+  <div class="section-header">
+    <h2>Recently Viewed</h2>
+
+  </div>
+
+  <div id="recently-viewed-list" class="jobs-grid"></div>
+  <br>
+  <button id="clear-recently-viewed-btn" class="secondary-btn">
+      Clear
+    </button>
+</section>
+
+
+
+<br> -->
+
+
+<div class="applications-bar-container">
+
+  <button class="nav-tab" data-section="applications-section">
+    📋 My Applications <span id="applications-count">0</span>
+  </button>
+
+  <div class="application-backup-actions">
+
+    <button id="export-applications-btn" class="secondary-btn">
+      ⬇ Export Applications
+    </button>
+
+    <button id="backup-applications-btn" class="secondary-btn">
+      ⬇ Backup Applications
+    </button>
+
+    <button id="restore-applications-btn" class="secondary-btn">
+      ⬆ Restore Applications
+    </button>
+
+    <input
+      type="file"
+      id="restore-applications-input"
+      accept=".json"
+      hidden
+    >
+
+  </div>
+
+  <p id="application-backup-status" class="backup-status"></p>
+
+  <div id="restore-backup-preview" class="restore-preview hidden"></div>
+
+
+</div>
+
+
+
+
+
+
+
+
+     <section class="card applications-card">
+
+        <div class="card-header">
+  <h2>📌 My Applications</h2>
+
+
+
+
+
+  <span class="badge-count">
+    <span class="status-dot"></span>
+    <strong id="active-count">0</strong> Active Jobs
+  </span>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+    <!--
+  <div class="card-header">
+    <div class="header-left">
+      <h2>📌 My Applications</h2>
+
+      <span class="badge-count">Active Jobs</span>
+    </div>
+  </div>
+   -->
+
+  <!-- HERE IS THE NEW APPLICATION DASHBOARD -->
+  <div class="application-dashboard">
+
+
+
+  <div class="dashboard-header">
+    <h2>Application Overview</h2>
+    <p>Track your Ausbildung application progress.</p>
+  </div>
+
+  <div class="dashboard-card">
+  <h3>🏢 Applications by Company</h3>
+  <div id="company-application-stats">
+    <p class="empty-state">No application data yet.</p>
+  </div>
+</div>
+
+<br>
+<br>
+
+  <div class="dashboard-card">
+  <h3>📊 Application Status Breakdown</h3>
+
+  <div id="application-status-stats">
+    <p class="empty-state">No application data yet.</p>
+  </div>
+</div>
+<!--
+  <div class="application-stats">
+
+
+    <div class="stat-card">
+      <span class="stat-label">Application</span>
+      <strong id="stat-application">0</strong>
+    </div>
+
+    <div class="stat-card">
+      <span class="stat-label">Interviews</span>
+      <strong id="stat-interview">0</strong>
+    </div>
+
+    <div class="stat-card">
+      <span class="stat-label">Offers</span>
+      <strong id="stat-offers">0</strong>
+    </div>
+
+    <div class="stat-card">
+  <span class="stat-label">Applied</span>
+  <strong id="stat-applied">0</strong>
+</div>
+
+<div class="stat-card">
+  <span class="stat-label">Rejected</span>
+  <strong id="stat-rejected">0</strong>
+</div>
+
+
+  </div> -->
+
+
+
+
+<!-- APPLICATION PROGRESS -->
+<div class="application-progress">
+
+  <div class="progress-header">
+    <h3>Application Progress</h3>
+    <span id="progress-percentage">0%</span>
+  </div>
+
+  <div class="progress-bar">
+    <div
+      id="progress-fill"
+      class="progress-fill"
+    ></div>
+  </div>
+
+  <p id="progress-text">
+    Start tracking applications to see your progress.
+  </p>
+
+</div>
+
+<!-- UPCOMING DEADLINE -->
+
+ <div class="upcoming-deadlines">
+
+
+  <div class="dashboard-header">
+    <h3>Upcoming Deadlines</h3>
+    <p>Your next application deadlines.</p>
+  </div>
+
+  <div id="deadline-list">
+    <p class="empty-state">
+      No upcoming deadlines.
+    </p>
+  </div>
+
+
+</div>
+<br>
+
+<div class="application-filters">
+  <input type="text" id="application-search" placeholder="Search company or role...">
+
+  <select id="application-status-filter">
+    <option value="all">All Applications</option>
+    <option value="applied">Applied</option>
+    <option value="interview">Interview</option>
+    <option value="offer">Offer</option>
+    <option value="rejected">Rejected</option>
+  </select>
+
+  <select id="application-sort">
+    <option value="deadline">Sort: Deadline</option>
+    <option value="newest">Sort: Newest</option>
+    <option value="company">Sort: Company</option>
+  </select>
+</div>
+
+
+  <div id="app-list" class="applications-list">
+    <div class="empty-state">
+      <span class="empty-icon">📂</span>
+      <p>No applications yet. Add your first one above!</p>
+    </div>
+  </div>
+
+</section>
+</section>
+
+
+
+
+
+
+   <div id="job-modal" class="modal hidden">
+
+  <div class="modal-content">
+
+    <button id="close-modal" class="close-modal">
+
+    </button>
+
+    <div id="job-detail-content">
+      <p>Loading job details...</p>
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- Edit Application Modal -->
+<div id="edit-application-modal" class="modal hidden">
+
+  <div class="modal-content edit-modal-content">
+
+    <div class="modal-header">
+      <h2>Edit Application</h2>
+
+      <button
+        type="button"
+        id="close-edit-modal"
+        class="modal-close"
+      >
+        &times;
+      </button>
+    </div>
+
+    <form id="edit-application-form">
+
+      <input
+        type="hidden"
+        id="edit-application-id"
+      >
+
+      <div class="form-group">
+        <label for="edit-company">
+          Company
+        </label>
+
+        <input
+          type="text"
+          id="edit-company"
+          required
+        >
+      </div>
+
+
+      <div class="form-group">
+        <label for="edit-role">
+          Role
+        </label>
+
+        <input
+          type="text"
+          id="edit-role"
+          required
+        >
+      </div>
+
+
+      <div class="edit-date-grid">
+
+        <div class="form-group">
+          <label for="edit-date-applied">
+            Applied Date
+          </label>
+
+          <input
+            type="date"
+            id="edit-date-applied"
+          >
+        </div>
+
+
+        <div class="form-group">
+          <label for="edit-deadline">
+            Deadline
+          </label>
+
+          <input
+            type="date"
+            id="edit-deadline"
+          >
+        </div>
+
+      </div>
+
+
+      <div class="form-group">
+        <label for="edit-status">
+          Status
+        </label>
+
+        <select id="edit-status">
+
+          <option value="applied">
+            Applied
+          </option>
+
+          <option value="interview">
+            Interview
+          </option>
+
+          <option value="offer">
+            Offer
+          </option>
+
+          <option value="rejected">
+            Rejected
+          </option>
+
+        </select>
+      </div>
+
+
+      <div class="form-group">
+        <label for="edit-notes">
+          Notes
+        </label>
+
+        <textarea
+          id="edit-notes"
+          rows="4"
+          placeholder="Add notes about this application..."
+        ></textarea>
+      </div>
+
+
+      <div class="edit-modal-actions">
+
+        <button
+          type="button"
+          id="cancel-edit"
+          class="cancel-btn"
+        >
+          Cancel
+        </button>
+
+        <button
+          type="submit"
+          class="save-edit-btn"
+        >
+          Save Changes
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
+</main>
+<!-- ================= FOOTER SECTION ================= -->
+<footer class="app-footer">
+  <div class="footer-container">
+
+    <!-- Column 1: About / Branding -->
+    <div class="footer-col footer-brand">
+      <div class="brand-logo">
+        <span class="logo-icon">📋</span>
+        <span class="logo-text">Ausbildung Tracker</span>
+      </div>
+      <p class="brand-desc">
+        Organize your Ausbildung applications, track deadlines, and land your dream career step-by-step.
+      </p>
+      <div class="social-links">
+        <a href="#" aria-label="LinkedIn" class="social-btn">
+          <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+        </a>
+        <a href="#" aria-label="GitHub" class="social-btn">
+          <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+        </a>
+        <a href="#" aria-label="Email" class="social-btn">
+          <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Column 2: Quick Links -->
+    <div class="footer-col">
+      <h3 class="footer-heading">Quick Links</h3>
+      <ul class="footer-links">
+        <li><a href="#dashboard">Dashboard</a></li>
+        <li><a href="#applications">Applications</a></li>
+        <li><a href="#analytics">Analytics & Stats</a></li>
+        <li><a href="#deadlines">Upcoming Deadlines</a></li>
+      </ul>
+    </div>
+
+    <!-- Column 3: Contact Info -->
+    <div class="footer-col">
+      <h3 class="footer-heading">Support & Contact</h3>
+      <ul class="contact-list">
+        <li>
+          <span class="contact-icon">📧</span>
+          <a href="mailto:support@ausbildungtracker.com">support@ausbildungtracker.com</a>
+        </li>
+        <li>
+          <span class="contact-icon">📍</span>
+          <span>Germany / Remote</span>
+        </li>
+        <li>
+          <span class="contact-icon">🌐</span>
+          <a href="https://jobboerse.arbeitsagentur.de" target="_blank" rel="noopener">BA Jobbörse Direct</a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Column 4: Provided Health Section -->
+    <div class="footer-col health-col">
+      <section id="source-health-section" class="content-section">
+        <div class="section-header">
+          <h2>📡 Job Source Health</h2>
+          <button id="check-source-health-btn" class="primary-btn">
+            Check Now
+          </button>
+        </div>
+
+        <div id="source-health-results" class="health-card">
+          <div class="health-status-row">
+            <span class="status-dot online"></span>
+            <span class="status-text">Bundesagentur für Arbeit</span>
+          </div>
+          <p class="health-meta">Source health has not been checked yet.</p>
+        </div>
+      </section>
+    </div>
+
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="footer-bottom">
+    <div class="footer-bottom-container">
+      <p>&copy; 2026 Ausbildung Tracker. All rights reserved.</p>
+      <div class="bottom-links">
+        <a href="#">Privacy Policy</a>
+        <span>•</span>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+   <script src="app.js"></script>
+   <script src="home.js"></script>
+   <script src="web.js"></script>
+   <script src="candidate-profile.js"></script>
+   <script src="prefer.js"></script>
+
+
+</body>
+</html>

@@ -1,0 +1,323 @@
+
+
+/* ==========================================================================
+   Site Footer Styles
+   ========================================================================== */
+/* ==========================================================================
+   Professional App Footer - Ausbildung Tracker
+   ========================================================================== */
+
+.app-footer {
+  margin-top: 80px;
+  background-color: #0b0f19;
+  color: #94a3b8;
+  font-family: inherit;
+  border-top: 1px solid #1e293b;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle background accent glow */
+.app-footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #2563eb, transparent);
+}
+
+.footer-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 64px 32px 48px;
+  display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr)
+                           minmax(0, 1.2fr) minmax(0, 1.4fr);
+  gap: 40px;
+  align-items: start;
+}
+
+/* Common Column Styles */
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+
+}
+
+/* Column 1: Brand & Socials */
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #f8fafc;
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+  margin-bottom: 16px;
+}
+
+.logo-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  border-radius: 10px;
+  font-size: 18px;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+}
+
+.brand-desc {
+  margin: 0 0 24px 0;
+  color: #94a3b8;
+  font-size: 13.5px;
+  line-height: 1.75;
+}
+
+.social-links {
+  display: flex;
+  gap: 10px;
+}
+
+.social-btn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: #cbd5e1;
+  background-color: #161e2e;
+  border: 1px solid #263449;
+  border-radius: 8px;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.social-btn:hover {
+  background-color: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+/* Headings for Quick Links & Contact */
+.footer-heading {
+  margin: 0 0 20px 0;
+  color: #f8fafc;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+/* Navigation & Contact Lists */
+.footer-links,
+.contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-links a,
+.contact-list a {
+  overflow-wrap: anywhere;
+  color: #94a3b8;
+  text-decoration: none;
+  font-size: 13.5px;
+  transition: color 0.2s ease, transform 0.2s ease;
+  display: inline-block;
+}
+
+.footer-links a:hover,
+.contact-list a:hover {
+  color: #60a5fa;
+  transform: translateX(3px);
+}
+
+.contact-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #94a3b8;
+  font-size: 13.5px;
+}
+
+.contact-icon {
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+/* Column 4: Job Source Health Monitor Styling */
+.health-col .content-section {
+  background: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+}
+
+.health-col .section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.health-col h2 {
+  margin: 0;
+  color: #f8fafc;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.health-col .primary-btn {
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 7px;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.1s ease;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+  white-space: nowrap;
+}
+
+.health-col .primary-btn:hover {
+  background: #1d4ed8;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
+}
+
+.health-col .primary-btn:active {
+  transform: translateY(1px);
+}
+
+/* Health Card Status View */
+.health-card {
+  background: #161e2e;
+  border: 1px solid #263449;
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.health-status-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.status-dot.online {
+  background-color: #10b981;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+}
+
+.status-text {
+  color: #f1f5f9;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.health-meta {
+  margin: 0;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* Footer Bottom Bar */
+.footer-bottom {
+  border-top: 1px solid #161e2e;
+  background-color: #070a12;
+  padding: 22px 32px;
+}
+
+.footer-bottom-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.footer-bottom p {
+  margin: 0;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.bottom-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.bottom-links a {
+  color: #94a3b8;
+  text-decoration: none;
+  font-size: 12px;
+  transition: color 0.2s ease;
+}
+
+.bottom-links a:hover {
+  color: #60a5fa;
+}
+
+.bottom-links span {
+  color: #334155;
+  font-size: 10px;
+}
+
+/* ==========================================================================
+   Responsive Adaptations
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .footer-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 32px;
+    padding: 48px 24px 36px;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-footer {
+    margin-top: 48px;
+  }
+  .footer-container {
+    grid-template-columns: 1fr;
+    padding: 36px 20px 28px;
+    gap: 32px;
+  }
+  .footer-bottom {
+    padding: 20px;
+  }
+  .footer-bottom-container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+
+
+/* //////////// */

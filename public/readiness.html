@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Application Readiness Center</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="readiness.css"/>
+</head>
+<body>
+
+<div class="top">
+  <div class="top-in">
+    <a href="index.html" class="back-button">
+    <span class="back-icon">←</span>
+    <span>Back to Tracker</span>
+</a>
+    <h1>Application Readiness Center</h1>
+  </div>
+</div>
+
+<div class="wrap">
+  <p class="summary" id="summary">Loading applications...</p>
+
+  <div class="reminders">
+    <h2>Deadline reminders</h2>
+    <div class="box"><ul id="reminders"></ul></div>
+  </div>
+
+  <div class="layout">
+    <div>
+      <div class="list-head">
+        <h2 class="applications-heading">Applications</h2>
+        <label><input type="checkbox" id="only-attention"> Needs attention only</label>
+      </div>
+      <div class="box"><ul class="rows" id="rows"></ul></div>
+    </div>
+    <div class="box detail" id="detail"></div>
+  </div>
+</div>
+
+<script src="readiness.js"></script>
+
+</body>
+</html>

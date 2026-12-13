@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Editor settings
+.vscode/
+
+# Generated build files
+build/
+matcher/build/
+
+# Local application data
+data.json
+
+# SQLite database and journal files
+data.sqlite
+data.sqlite-wal
+data.sqlite-shm
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+
+
+cookies.txt
+
+# Legacy/local tracker database
+tracker.db
+tracker.db-shm
+tracker.db-wal
+
+
+
+# Standalone compiled matcher binary
+/matcher.exe
+
+# Local backup files
+*.pre-csp.bak

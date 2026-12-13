@@ -1,0 +1,885 @@
+/* ==========================================================================
+   dashboard.css  –  sidebar dashboard layout (like the "Job Tracker" design)
+
+   Load it LAST in index.html (after auth.css):
+       <link rel="stylesheet" href="dashboard.css" />
+
+   Needs no HTML changes. It turns the existing <header class="app-header">
+   into a fixed left sidebar and pins the bell / settings / account buttons
+   to a top bar. Colors come from your existing variables (--color-primary…).
+   Parts: 1 Tokens · 2 Sidebar · 3 Menu · 4 Top bar · 5 Content · 6 Mobile
+   ========================================================================== */
+
+/* ---------- 1. Tokens ---------- */
+:root {
+  --db-sidebar: 280px;
+  --db-topbar: 72px;
+  --db-primary: var(--color-primary, #2563eb);
+  --db-primary-soft: var(--color-primary-light, #eff6ff);
+  --db-ink: var(--color-text, #0f172a);
+  --db-muted: var(--color-muted, #64748b);
+  --db-line: var(--color-border, #e2e8f0);
+  --db-surface: #ffffff;
+  --db-page: var(--color-bg, #f8fafc);
+}
+
+
+
+html body {
+  padding-left: var(--db-sidebar) !important;
+  background: var(--db-page);
+}
+
+/* ---------- 2. Sidebar (the old header) ---------- */
+body .app-header {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 900;
+  width: var(--db-sidebar);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--db-surface);
+  border: 0;
+  border-right: 1px solid var(--db-line);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+body .app-header::before,
+body .app-header::after {
+  display: none;
+}
+
+body .app-header .header-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 0;
+}
+
+body .app-header .header-top {
+  display: block;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+/* brand: icon + app name */
+body .app-header .header-icon-badge {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  width: 38px;
+  height: 38px;
+  margin: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--db-primary), #4f46e5);
+  color: #fff;
+  box-shadow: 0 6px 16px rgb(37 99 235 / 28%);
+}
+
+body .app-header .header-icon-badge svg {
+  width: 20px;
+  height: 20px;
+}
+
+body .app-header .header-title-area {
+  min-height: var(--db-topbar);
+  padding: 18px 20px 0 70px;
+}
+
+body .app-header h1 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -.01em;
+  color: var(--db-ink);
+  -webkit-text-fill-color: currentColor;
+  background: none;
+}
+
+body .app-header .header-eyebrow {
+  display: none;
+}
+
+body .app-header .subtitle {
+  display: none;
+}
+
+/* ---------- 3. Menu ---------- */
+body .app-header .main-nav {
+  margin: 0;
+  padding: 4px 14px 24px;
+  border: 0;
+  flex: 1;
+}
+
+body .app-header .nav-links {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  gap: 2px;
+}
+
+/* "MAIN MENU" label above Home */
+body .app-header .nav-links::before {
+  content: "Main menu";
+  padding: 6px 12px 8px;
+  color: var(--db-muted);
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+/* group buttons (Jobs / Applications / Tools) become section labels */
+body .app-header .nav-dropdown {
+  position: static;
+  margin-top: 8px;
+}
+
+body .app-header .nav-dropdown-btn {
+  display: block;
+  width: 100%;
+  padding: 6px 12px 8px;
+  background: none;
+  color: var(--db-muted);
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  text-align: left;
+  cursor: default;
+  pointer-events: none;
+}
+
+body .app-header .nav-dropdown-btn span {
+  display: none;
+}
+
+/* dropdown panels are always open, as plain lists */
+body .app-header .nav-dropdown-menu {
+  display: flex !important;
+  flex-direction: column;
+  gap: 2px;
+  position: static;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* every menu row: icon + label, pill shaped */
+body .app-header .nav-link,
+body .app-header .nav-dropdown-menu a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 40px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #475467;
+  font-size: .88rem;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color .15s ease, color .15s ease, box-shadow .15s ease;
+}
+
+body .app-header .nav-link::before,
+body .app-header .nav-dropdown-menu a::before {
+  content: "";
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  -webkit-mask: var(--ic) center / contain no-repeat;
+  mask: var(--ic) center / contain no-repeat;
+}
+
+body .app-header .nav-link:hover,
+body .app-header .nav-dropdown-menu a:hover,
+body .app-header .nav-dropdown-menu a:focus-visible {
+  background: var(--db-primary-soft);
+  color: var(--db-primary);
+  outline: 0;
+}
+
+
+
+/* Settings sits under its own "Others" label */
+body .app-header .nav-links>.nav-link:last-child {
+  margin-top: 36px;
+  position: relative;
+}
+
+body .app-header .nav-links>.nav-link:last-child::after {
+  content: "Others";
+  position: absolute;
+  top: -30px;
+  left: 12px;
+  color: var(--db-muted);
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+/* ---------- 4. Top bar ---------- */
+body::before {
+  content: "Job Dashboard";
+  position: fixed;
+  top: 0;
+  left: var(--db-sidebar);
+  right: 0;
+  z-index: 800;
+  height: var(--db-topbar);
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  background: rgb(255 255 255 / 92%);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--db-line);
+  color: var(--db-ink);
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -.01em;
+}
+
+body .app-header .header-actions {
+  position: fixed;
+  top: 14px;
+  right: 24px;
+  z-index: 950;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+
+body .app-header .notification-btn,
+body .app-header .settings-header-btn {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--db-line);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--db-ink);
+  box-shadow: none;
+}
+
+body .app-header .notification-btn:hover,
+body .app-header .settings-header-btn:hover {
+  border-color: var(--db-primary);
+  color: var(--db-primary);
+}
+
+body .app-header .notification-panel {
+  top: calc(100% + 12px);
+  right: 0;
+}
+
+/* account chip (added by auth.js) */
+body .au-slot {
+  margin: 0 4px 0 0;
+}
+
+body .au-user {
+  border: 1px solid var(--db-line);
+  border-radius: 999px;
+  background: #fff;
+}
+
+/* ---------- 5. Content ---------- */
+
+body>main,
+body main {
+  width: 100%;
+  max-width: 1240px;
+  box-sizing: border-box;
+
+  margin-left: auto;
+  margin-right: auto;
+
+  padding: calc(var(--db-topbar) + 28px) 28px 60px;
+
+  transition:
+    max-width .3s ease,
+    padding .3s ease;
+}
+
+body .app-footer {
+  margin-left: 0;
+}
+
+html {
+  scroll-padding-top: calc(var(--db-topbar) + 12px);
+}
+
+section[id],
+div[id] {
+  scroll-margin-top: calc(var(--db-topbar) + 12px);
+}
+
+/* cards: same soft, rounded look as the design */
+body main .card {
+  border: 1px solid var(--db-line);
+  border-radius: 18px;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 4%), 0 8px 24px rgb(15 23 42 / 4%);
+}
+
+/* ---------- 6. Tablet / mobile: sidebar slides to a compact top menu ---------- */
+@media (max-width: 960px) {
+  :root {
+    --db-sidebar: 0px;
+    --db-topbar: 64px;
+  }
+
+  html body {
+    padding-left: 0 !important;
+  }
+
+  body::before {
+    display: none;
+  }
+
+  body .app-header {
+    position: relative;
+    inset: auto;
+    width: auto;
+    overflow: visible;
+    border: 0;
+    border-bottom: 1px solid var(--db-line);
+  }
+
+  body .app-header .header-title-area {
+    min-height: 0;
+    padding: 18px 120px 14px 70px;
+  }
+
+  body .app-header .header-icon-badge {
+    top: 14px;
+  }
+
+  body .app-header .main-nav {
+    padding: 0 12px 12px;
+  }
+
+  body .app-header .nav-links {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 6px;
+    padding-bottom: 4px;
+  }
+
+  body .app-header .nav-links::before,
+  body .app-header .nav-dropdown-btn,
+  body .app-header .nav-links>.nav-link:last-child::after {
+    display: none;
+  }
+
+  body .app-header .nav-dropdown,
+  body .app-header .nav-dropdown-menu {
+    display: contents !important;
+    margin: 0;
+  }
+
+  body .app-header .nav-links>.nav-link:last-child {
+    margin-top: 0;
+  }
+
+  body .app-header .nav-link,
+  body .app-header .nav-dropdown-menu a {
+    width: auto;
+    flex: none;
+    min-height: 40px;
+  }
+
+  body .app-header .header-actions {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+  }
+
+  body main {
+    padding: 20px 16px 48px;
+  }
+
+  html {
+    scroll-padding-top: 12px;
+  }
+}
+
+/* ---------- menu icons (one per link) ---------- */
+.app-header a[href="#home"],
+.app-header .nav-links>.nav-link:first-child {
+  --ic: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M3%2010.5%2012%203l9%207.5V20a1%201%200%200%201-1%201h-5v-6H9v6H4a1%201%200%200%201-1-1z'/%3E%3C/svg%3E");
+}
+
+
+.app-header a[href="#job-search"] {
+  --ic: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Ccircle%20cx='11'%20cy='11'%20r='7'/%3E%3Cpath%20d='m20%2020-3.5-3.5'/%3E%3C/svg%3E");
+}
+
+.app-header a[href="#saved-jobs"] {
+  --ic: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M6%203h12v18l-6-4-6%204z'/%3E%3C/svg%3E");
+}
+
+.app-header a[href="#recently-viewed"] {
+  --ic: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Ccircle%20cx='12'%20cy='12'%20r='9'/%3E%3Cpath%20d='M12%207v5l3%202'/%3E%3C/svg%3E");
+}
+
+.app-header a[href="#job-alerts"] {
+  --ic: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M18%208a6%206%200%200%200-12%200c0%207-3%207-3%209h18c0-2-3-2-3-9'/%3E%3Cpath%20d='M10%2021h4'/%3E%3C/svg%3E");
+}
+
+.app-header a[href="#job-comparison"] {
+  --ic: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M8%203%204%207l4%204'/%3E%3Cpath%20d='M4%207h16'/%3E%3Cpath%20d='m16%2021%204-4-4-4'/%3E%3Cpath%20d='M20%2017H4'/%3E%3C/svg%3E");
+}
+
+.app-header a[href="#candidate-profile-section"] {
+  --ic: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Ccircle%20cx='12'%20cy='8'%20r='4'/%3E%3Cpath%20d='M4%2021a8%208%200%200%201%2016%200'/%3E%3C/svg%3E");
+}
+
+.app-header a[href="#my-applications"] {
+  --ic: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M14%203H7a2%202%200%200%200-2%202v14a2%202%200%200%200%202%202h10a2%202%200%200%200%202-2V8z'/%3E%3Cpath%20d='M14%203v5h5M9%2013h6M9%2017h6'/%3E%3C/svg%3E");
+}
+
+.app-header a[href="readiness.html"] {
+  --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 4h6v3H9z'/%3E%3Cpath d='M9 5.5H7a2 2 0 0 0-2 2V20a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7.5a2 2 0 0 0-2-2h-2'/%3E%3Cpath d='m9 15 2 2 4-4'/%3E%3C/svg%3E");
+}
+
+.app-header a[href="#analytics-section"] {
+  --ic: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M4%2020V10M10%2020V4M16%2020v-7M22%2020H2'/%3E%3C/svg%3E");
+}
+
+.app-header a[href="Assistant.html"] {
+  --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/%3E%3Cpath d='M8 9h8M8 13h5'/%3E%3C/svg%3E");
+}
+
+
+.app-header a[href="#deadlines"] {
+  --ic: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Crect%20x='3'%20y='5'%20width='18'%20height='16'%20rx='2'/%3E%3Cpath%20d='M3%2010h18M8%203v4M16%203v4'/%3E%3C/svg%3E");
+}
+
+.app-header a[href="#data-quality-section"] {
+  --ic: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M12%203%204%206v6c0%205%203.5%208%208%209%204.5-1%208-4%208-9V6z'/%3E%3Cpath%20d='m9%2012%202%202%204-4'/%3E%3C/svg%3E");
+}
+
+.app-header a[href="#backup-restore"] {
+  --ic: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cellipse%20cx='12'%20cy='5'%20rx='8'%20ry='3'/%3E%3Cpath%20d='M4%205v14c0%201.7%203.6%203%208%203s8-1.3%208-3V5'/%3E%3Cpath%20d='M4%2012c0%201.7%203.6%203%208%203s8-1.3%208-3'/%3E%3C/svg%3E");
+}
+
+.app-header a[href="#company-breakdown"] {
+  --ic: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M4%2021V4a1%201%200%200%201%201-1h9a1%201%200%200%201%201%201v17'/%3E%3Cpath%20d='M15%209h4a1%201%200%200%201%201%201v11M2%2021h20M8%207h3M8%2011h3M8%2015h3'/%3E%3C/svg%3E");
+}
+
+.app-header a[href="#settings-section"],
+.app-header .nav-links>.nav-link:last-child {
+  --ic: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Ccircle%20cx='12'%20cy='12'%20r='3'/%3E%3Cpath%20d='M19.4%2015a1.65%201.65%200%200%200%20.33%201.82l.06.06a2%202%200%200%201-2.83%202.83l-.06-.06a1.65%201.65%200%200%200-1.82-.33%201.65%201.65%200%200%200-1%201.51V21a2%202%200%200%201-4%200v-.09A1.65%201.65%200%200%200%209%2019.4a1.65%201.65%200%200%200-1.82.33l-.06.06a2%202%200%200%201-2.83-2.83l.06-.06a1.65%201.65%200%200%200%20.33-1.82%201.65%201.65%200%200%200-1.51-1H3a2%202%200%200%201%200-4h.09A1.65%201.65%200%200%200%204.6%209a1.65%201.65%200%200%200-.33-1.82l-.06-.06a2%202%200%200%201%202.83-2.83l.06.06a1.65%201.65%200%200%200%201.82.33H9a1.65%201.65%200%200%200%201-1.51V3a2%202%200%200%201%204%200v.09a1.65%201.65%200%200%200%201%201.51%201.65%201.65%200%200%200%201.82-.33l.06-.06a2%202%200%200%201%202.83%202.83l-.06.06a1.65%201.65%200%200%200-.33%201.82V9a1.65%201.65%200%200%200%201.51%201H21a2%202%200%200%201%200%204h-.09a1.65%201.65%200%200%200-1.51%201z'/%3E%3C/svg%3E");
+}
+
+
+
+/* ///////////////////   ADD Toggle Bar /////////////// */
+/* ///////////////////////////////////////////////////// */
+
+
+
+
+/* ================================
+   SIDEBAR TOGGLE
+================================ */
+
+.sb-toggle {
+  position: fixed;
+  top: 18px;
+  left: calc(var(--db-sidebar) - 54px);
+  z-index: 960;
+
+  display: grid;
+  place-items: center;
+
+  width: 38px;
+  height: 38px;
+  padding: 0;
+
+  border: 1px solid transparent;
+  border-radius: 10px;
+
+  background: transparent;
+  color: var(--db-muted);
+
+  cursor: pointer;
+
+  transition:
+    left .35s cubic-bezier(.22, 1, .36, 1),
+    background-color .15s ease,
+    color .15s ease,
+    border-color .15s ease,
+    transform .12s ease;
+}
+
+/* Hover & interaction */
+
+.sb-toggle:hover {
+  background: var(--db-primary-soft);
+  color: var(--db-primary);
+  border-color: var(--db-line);
+}
+
+.sb-toggle:active {
+  transform: scale(.97);
+}
+
+.sb-toggle:focus-visible {
+  outline: 2px solid var(--db-primary);
+  outline-offset: 2px;
+}
+
+/* Toggle icon */
+
+.sb-toggle svg {
+  transition:
+    transform .25s ease,
+    opacity .2s ease;
+}
+
+.sb-toggle:active svg {
+  transform: scale(.92);
+}
+
+.sidebar-toggle-icon {
+  display: block;
+  overflow: visible;
+}
+
+.sidebar-divider {
+  transform: translateX(0);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform .28s cubic-bezier(.4, 0, .2, 1);
+}
+
+/* Logo hidden by default */
+
+.sb-toggle .sb-logo {
+  display: none;
+}
+
+/* Header spacing */
+
+body .app-header .header-title-area {
+  padding-right: 56px;
+}
+
+body .app-header h1 {
+  font-size: .92rem;
+}
+
+/* ================================
+   COLLAPSED SIDEBAR
+================================ */
+
+body.sb-collapsed {
+  --db-sidebar: 0px;
+}
+
+body.sb-collapsed .app-header {
+  width: 0;
+  border-right: 0;
+  overflow: hidden;
+}
+
+body.sb-collapsed::before {
+  padding-left: 76px;
+}
+
+/* Toggle becomes logo */
+
+body.sb-collapsed .sb-toggle {
+  left: 20px;
+
+  background: linear-gradient(135deg,
+      var(--db-primary),
+      #4f46e5);
+
+  color: #fff;
+  border-color: transparent;
+
+  box-shadow: 0 6px 16px rgb(37 99 235 / 28%);
+}
+
+/* Show logo, hide toggle icon */
+
+body.sb-collapsed .sb-toggle .sb-logo {
+  display: block;
+}
+
+body.sb-collapsed .sb-toggle .sidebar-toggle-icon {
+  display: none;
+}
+
+/* Hover: logo changes to toggle icon */
+
+body.sb-collapsed .sb-toggle:hover .sb-logo,
+body.sb-collapsed .sb-toggle:focus-visible .sb-logo {
+  display: none;
+}
+
+body.sb-collapsed .sb-toggle:hover .sidebar-toggle-icon,
+body.sb-collapsed .sb-toggle:focus-visible .sidebar-toggle-icon {
+  display: block;
+}
+
+/* Divider animation */
+
+body.sb-collapsed .sidebar-divider {
+  transform: translateX(-2px);
+}
+
+/* ================================
+   SMOOTH LAYOUT
+================================ */
+
+body,
+body .app-header,
+body main {
+  transition:
+    width .35s cubic-bezier(.22, 1, .36, 1),
+    padding-left .35s cubic-bezier(.22, 1, .36, 1),
+    margin-left .35s cubic-bezier(.22, 1, .36, 1);
+}
+
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 960px) {
+  .sb-toggle {
+    display: none;
+  }
+}
+
+/* ///////////////  FIT WITH PAGE /// */
+/* @media (min-width: 961px) and (max-width: 1200px) {
+  body:not(.sb-collapsed) .hp-hero {
+    grid-template-columns: 1fr;
+    padding: 28px;
+  }
+
+  body:not(.sb-collapsed) .hp-grid,
+  body:not(.sb-collapsed) .hp-steps {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+body .application-backup-actions {
+  flex-wrap: wrap;
+} */
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ///// test */
+.close-modal,
+.modal-close {
+  position: absolute;
+
+  top: 17px;
+  right: 17px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 34px;
+  height: 34px;
+
+  padding: 0;
+
+  color: #7b7f89;
+
+  background: #f5f6f8;
+
+  border: 1px solid #e6e7eb;
+
+  border-radius: 10px;
+
+  cursor: pointer;
+
+  transition:
+    color .2s ease,
+    background .2s ease,
+    transform .2s ease;
+}
+
+
+.close-modal::before {
+  content: "×";
+
+  font-size: 21px;
+}
+
+
+.close-modal:hover,
+.modal-close:hover {
+  color: #ffffff;
+
+  background: var(--aurora-purple);
+
+  border-color: var(--aurora-purple);
+
+  transform: rotate(8deg);
+}
+
+
+/* //////////// */
+
+
+/* Toggle  */
+/* ==========================================================================
+   dark-theme.css – dark mode for the whole tracker. Load it LAST.
+   It only turns on when <body data-theme="dark"> (set by theme-toggle.js).
+   ========================================================================== */
+html[data-theme="dark"], body[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #0b1220;
+  --color-card: #111a2e;
+  --color-card-hover: #162239;
+  --color-bg-card: #111a2e;
+  --color-bg-subtle: #0f1729;
+  --color-text: #e8edf7;
+  --color-text-main: #e8edf7;
+  --color-text-sub: #93a1bb;
+  --color-muted: #93a1bb;
+  --color-subtle: #6b7a96;
+  --color-primary: #3b82f6;
+  --color-primary-hover: #60a5fa;
+  --color-primary-light: rgb(59 130 246 / 16%);
+  --color-border: #24304a;
+  --color-border-hover: #34456a;
+  --db-surface: #0f1729;
+  --db-page: #0b1220;
+  --db-ink: #e8edf7;
+  --db-muted: #93a1bb;
+  --db-line: #24304a;
+  --db-primary-soft: rgb(59 130 246 / 16%);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 40%);
+  --shadow-md: 0 6px 16px rgb(0 0 0 / 35%);
+  --shadow-lg: 0 14px 30px rgb(0 0 0 / 45%);
+}
+body[data-theme="dark"] { background: #0b1220; color: #e8edf7; }
+
+/* surfaces that were written with a fixed white */
+body[data-theme="dark"] .card,
+body[data-theme="dark"] .stat-card,
+body[data-theme="dark"] .hp-hero,
+body[data-theme="dark"] .hp-card,
+body[data-theme="dark"] .hp-feature,
+body[data-theme="dark"] .hp-step,
+body[data-theme="dark"] .hp-fields,
+body[data-theme="dark"] .job-item,
+body[data-theme="dark"] .source-card,
+body[data-theme="dark"] .content-section,
+body[data-theme="dark"] .quality-card,
+body[data-theme="dark"] .dashboard-section,
+body[data-theme="dark"] .notification-panel,
+body[data-theme="dark"] #notification-panel,
+body[data-theme="dark"] .nav-dropdown-menu,
+body[data-theme="dark"] .profile-menu,
+body[data-theme="dark"] .candidate-profile-card:not(.hidden) {
+  background: #111a2e;
+  border-color: #24304a;
+  color: #e8edf7;
+}
+body[data-theme="dark"]::before { background: #0f1729; border-color: #24304a; color: #e8edf7; }
+body[data-theme="dark"] .app-header { background: #0f1729; border-color: #24304a; }
+
+/* text */
+body[data-theme="dark"] h1, body[data-theme="dark"] h2,
+body[data-theme="dark"] h3, body[data-theme="dark"] h4,
+body[data-theme="dark"] .hp-title, body[data-theme="dark"] .job-company,
+body[data-theme="dark"] .nav-link { color: #e8edf7; }
+body[data-theme="dark"] p,
+body[data-theme="dark"] small,
+body[data-theme="dark"] .subtitle,
+body[data-theme="dark"] label,
+body[data-theme="dark"] .job-details,
+body[data-theme="dark"] .job-field { color: #a9b6cc; }
+body[data-theme="dark"] .nav-link.active { color: #fff; }
+
+/* form controls */
+body[data-theme="dark"] input,
+body[data-theme="dark"] select,
+body[data-theme="dark"] textarea {
+  background: #0b1324;
+  border-color: #24304a;
+  color: #e8edf7;
+}
+body[data-theme="dark"] input::placeholder,
+body[data-theme="dark"] textarea::placeholder { color: #6b7a96; }
+
+/* buttons that stayed light */
+body[data-theme="dark"] .secondary-btn,
+body[data-theme="dark"] .quality-toggle-btn,
+body[data-theme="dark"] .header-actions button,
+body[data-theme="dark"] .notification-btn,
+body[data-theme="dark"] #clear-job-filters {
+  background: #162239;
+  border-color: #24304a;
+  color: #e8edf7;
+}
+body[data-theme="dark"] .hp-chip,
+body[data-theme="dark"] .result-count-badge { background: rgb(99 102 241 / 22%); color: #c7d2fe; border-color: transparent; }
+body[data-theme="dark"] table, body[data-theme="dark"] th, body[data-theme="dark"] td { border-color: #24304a; }
+body[data-theme="dark"] th { background: #0f1729; color: #a9b6cc; }
+body[data-theme="dark"] hr { border-color: #24304a; }
+
+/* sidebar + top buttons (dashboard.css uses higher specificity) */
+body[data-theme="dark"] .app-header .nav-dropdown,
+body[data-theme="dark"] .app-header .nav-dropdown-menu { background: transparent; border-color: transparent; }
+body[data-theme="dark"] .app-header .nav-link,
+body[data-theme="dark"] .app-header .nav-dropdown a { color: #b6c2d8; }
+body[data-theme="dark"] .app-header .nav-link:hover,
+body[data-theme="dark"] .app-header .nav-dropdown a:hover { background: rgb(59 130 246 / 14%); color: #fff; }
+body[data-theme="dark"] .app-header .nav-link.active { background: #2563eb; color: #fff; }
+body[data-theme="dark"] .app-header .header-actions button,
+body[data-theme="dark"] .app-header .header-actions a,
+body[data-theme="dark"] .app-header .header-actions .theme-toggle { background: #162239; border-color: #24304a; color: #c7d2fe; }
+body[data-theme="dark"] .hp-btn-dark,
+body[data-theme="dark"] .primary-btn.dark { background: #e8edf7; color: #0f172a; }
+
+/* final overrides */
+body[data-theme="dark"] .header-actions button,
+body[data-theme="dark"] .header-actions .theme-toggle,
+body[data-theme="dark"] .header-actions .notification-btn { background: #162239 !important; border-color: #24304a !important; color: #c7d2fe !important; }
+body[data-theme="dark"] .app-header .nav-link,
+body[data-theme="dark"] .app-header .nav-dropdown a,
+body[data-theme="dark"] .app-header .nav-dropdown button { color: #b6c2d8 !important; }
+body[data-theme="dark"] .app-header .nav-link.active { color: #fff !important; }
+body[data-theme="dark"] .hp-btn-dark { background: #e8edf7 !important; color: #0f172a !important; }
+body[data-theme="dark"] .hp-chip, body[data-theme="dark"] .hp-fields button, body[data-theme="dark"] .hp-fields a { background: rgb(99 102 241 / 22%) !important; color: #c7d2fe !important; }
