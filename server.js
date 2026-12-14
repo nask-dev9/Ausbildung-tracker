@@ -2390,7 +2390,9 @@ if (!consumeRateLimitAttempts([
 
       let session;
 
-      db.transaction(() => {
+      db.exec('BEGIN IMMEDIATE');
+
+      try {
         db.prepare(`
           UPDATE users
           SET password_hash = ?, updated_at = ?
@@ -2399,7 +2401,17 @@ if (!consumeRateLimitAttempts([
 
         auth.revokeAllSessions(user.user_id);
         session = auth.createSession(user.user_id, false);
-      })();
+
+        db.exec('COMMIT');
+      } catch (error) {
+        try {
+          db.exec('ROLLBACK');
+        } catch {
+          // Preserve the original transaction error.
+        }
+
+        throw error;
+      }
 
       setSessionCookie(res, session.token, session.expiresAt);
 
