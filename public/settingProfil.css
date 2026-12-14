@@ -549,9 +549,23 @@ button.au-user:focus-visible {
 }
 
 .au-menu-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 22px;
-  text-align: center;
-  flex: none
+  height: 22px;
+  flex-shrink: 0;
+  color: #64748b;
+}
+
+.au-menu-ico svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+}
+
+.au-menu-item:hover .au-menu-ico {
+  color: #334155;
 }
 
 .au-menu-label {

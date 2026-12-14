@@ -86,8 +86,7 @@
         '<span class="au-err" id="au-terms-err" role="alert"></span>' +
         '<button type="submit" class="au-submit">Create account</button>' +
         '</form>' +
-        '<p class="au-switch">Already have an account? ' + switchLink('login', 'Log in') + '</p>' +
-        '<p class="au-note">Your account is saved in this browser on this device.</p>';
+        '<p class="au-switch">Already have an account? ' + switchLink('login', 'Log in') + '</p>';
     }
     return '<h2 id="au-title">Welcome back</h2>' +
       '<p class="au-sub">Log in to continue tracking your applications.</p>' +
@@ -98,8 +97,7 @@
       '<div class="au-row"><label class="au-check"><input type="checkbox" id="au-remember" checked> <span>Keep me logged in</span></label></div>' +
       '<button type="submit" class="au-submit">Log in</button>' +
       '</form>' +
-      '<p class="au-switch">New here? ' + switchLink('register', 'Get started free') + '</p>' +
-      '<p class="au-note">Your account is saved in this browser on this device.</p>';
+      '<p class="au-switch">New here? ' + switchLink('register', 'Get started free') + '</p>';
   }
 
   function openModal(mode, message) {
@@ -419,41 +417,77 @@
   }
 
   /* ---------- profile menu (click on the user chip) ---------- */
-  var menuEl = null;
+  
+var menuEl = null;
 
-  function countOf(id) {
-    var n = document.getElementById(id);
-    var v = n ? parseInt(n.textContent, 10) : NaN;
-    return isNaN(v) ? '' : '<span class="au-menu-count">' + v + '</span>';
-  }
-  function menuItem(action, icon, label, extra) {
-    return '<button type="button" class="au-menu-item" role="menuitem" data-au-menu="' + action + '">' +
-      '<span class="au-menu-ico" aria-hidden="true">' + icon + '</span><span class="au-menu-label">' + label + '</span>' + (extra || '') + '</button>';
-  }
+function countOf(id) {
+  var n = document.getElementById(id);
+  var v = n ? parseInt(n.textContent, 10) : NaN;
+  return isNaN(v) ? '' : '<span class="au-menu-count">' + v + '</span>';
+}
 
-  function menuHTML(user) {
-    var head = '<div class="au-menu-head"><span class="au-avatar au-avatar-lg" aria-hidden="true">' + esc(user.name.charAt(0).toUpperCase()) + '</span>' +
-      '<span class="au-menu-who"><strong>' + esc(user.name) + '</strong><small>' + esc(user.email) + '</small></span></div>';
-    if (!IS_APP && !IS_SETTINGS) {
-      return head + '<div class="au-menu-group">' + menuItem('open-tracker', '📋', 'Open tracker') + '</div>' +
-        '<div class="au-menu-group">' + menuItem('logout', '🚪', 'Log out') + '</div>';
-    }
+function menuIcon(name) {
+  var icons = {
+    applications: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/>',
+    saved: '<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3Z"/>',
+    match: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+    settings: '<circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.7-1.4-2.4 1.4-1.1a8 8 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a8 8 0 0 1 0 2Z"/>',
+    account: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+    backup: '<path d="M12 3v12m-5-5 5 5 5-5"/><path d="M5 17v4h14v-4"/>',
+    logout: '<path d="M10 17l5-5-5-5m5 5H3"/><path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/>',
+    tracker: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/>'
+  };
+
+  return '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    (icons[name] || '') +
+    '</svg>';
+}
+
+function menuItem(action, icon, label, extra) {
+  return '<button type="button" class="au-menu-item" role="menuitem" data-au-menu="' + action + '">' +
+    '<span class="au-menu-ico" aria-hidden="true">' + menuIcon(icon) + '</span>' +
+    '<span class="au-menu-label">' + label + '</span>' +
+    (extra || '') +
+    '</button>';
+}
+
+function menuHTML(user) {
+  var head = '<div class="au-menu-head">' +
+    '<span class="au-avatar au-avatar-lg" aria-hidden="true">' +
+    esc(user.name.charAt(0).toUpperCase()) +
+    '</span>' +
+    '<span class="au-menu-who"><strong>' + esc(user.name) +
+    '</strong><small>' + esc(user.email) + '</small></span></div>';
+
+  if (!IS_APP && !IS_SETTINGS) {
     return head +
-      '<div class="au-menu-group" role="none"><div class="au-menu-title">My tracker</div>' +
-        menuItem('applications', '📋', 'My Applications', countOf('applications-count')) +
-        menuItem('saved', '⭐', 'Saved Jobs', countOf('saved-jobs-count')) +
-        menuItem('alerts', '🔔', 'Job Alerts') +
-        menuItem('match', '🎯', 'Match Profile') +
-        menuItem('deadlines', '⏰', 'Deadlines') +
-        menuItem('analytics', '📊', 'Analytics') +
+      '<div class="au-menu-group">' +
+        menuItem('open-tracker', 'tracker', 'Open tracker') +
       '</div>' +
-      '<div class="au-menu-group" role="none"><div class="au-menu-title">Account</div>' +
-        menuItem('settings', '⚙️', 'Preferences') +
-        menuItem('account', '👤', 'Account &amp; password') +
-        menuItem('backup', '💾', 'Backup &amp; restore') +
-      '</div>' +
-      '<div class="au-menu-group" role="none">' + menuItem('logout', '🚪', 'Log out') + '</div>';
+      '<div class="au-menu-group">' +
+        menuItem('logout', 'logout', 'Log out') +
+      '</div>';
   }
+
+  return head +
+    '<div class="au-menu-group" role="none">' +
+      '<div class="au-menu-title">My tracker</div>' +
+      menuItem('applications', 'applications', 'My Applications', countOf('applications-count')) +
+      menuItem('saved', 'saved', 'Saved Jobs', countOf('saved-jobs-count')) +
+      menuItem('match', 'match', 'Match Profile') +
+    '</div>' +
+
+    '<div class="au-menu-group" role="none">' +
+      '<div class="au-menu-title">Account</div>' +
+      menuItem('settings', 'settings', 'Preferences') +
+      menuItem('account', 'account', 'Account &amp; password') +
+      menuItem('backup', 'backup', 'Backup &amp; restore') +
+    '</div>' +
+
+    '<div class="au-menu-group" role="none">' +
+      menuItem('logout', 'logout', 'Log out') +
+    '</div>';
+}
 
   function placeMenu() {
     var btn = document.getElementById('au-user-btn');
