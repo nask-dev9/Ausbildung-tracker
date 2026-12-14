@@ -88,6 +88,22 @@ The Node.js backend uses built-in modules rather than Express.
 
 ---
 
+
+## AI-Assisted Development
+
+AI tools were used as development assistants during the development of Ausbildung Tracker. They helped with:
+
+- Understanding frontend and backend concepts.
+- Exploring implementation approaches and generating code suggestions.
+- Debugging and troubleshooting.
+- Database design and authentication implementation.
+- Reviewing code for potential security and reliability improvements.
+- Documentation and project organization.
+
+AI assistance was used as a support tool, not as a replacement for the development process. The project involved making implementation decisions, testing functionality, reviewing code, and resolving technical issues.
+
+This project is also part of my ongoing effort to strengthen my understanding of full-stack software development.
+
 ## Architecture
 
 The application uses a client-server architecture with server-side authentication and account-isolated data storage.
@@ -237,8 +253,13 @@ ausbildung-tracker/
 - Better handling of incomplete job descriptions.
 - Expand automated testing for authentication, account isolation, database operations, and application workflows.
 - Improve deployment documentation and production monitoring.
+- Continue improving the project by adding new features and enhancing existing functionality.
+- Explore and integrate React and other modern technologies as part of future development.
 
 ---
+
+
+
 
 ## License
 
