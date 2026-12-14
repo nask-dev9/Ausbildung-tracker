@@ -1,21 +1,41 @@
 # Ausbildung Tracker
 
-A full-stack Ausbildung job search and application management platform focused on IT Ausbildung opportunities in Germany.
+A full-stack platform for discovering IT Ausbildung opportunities in Germany, evaluating job suitability, and managing applications from one place.
 
-The project combines live job listings, candidate profiles, an estimated job-matching engine, and application tracking in one place.
+Find opportunities, compare job requirements with your candidate profile, and keep track of your application progress.
+
+---
+
+## Screenshots
+
+<!-- Add your screenshots to a screenshots/ folder and replace the placeholders below. -->
+
+### Dashboard
+![Ausbildung Tracker Dashboard](screenshots/dashboard.png)
+
+### Job Search
+![Job Search](screenshots/job-search.png)
+
+### Candidate Profile & Job Matching
+![Candidate Profile and Job Matching](screenshots/job-matching.png)
+
+### Application Tracker
+![Application Tracker](screenshots/application-tracker.png)
+
+---
 
 ## Features
 
 ### Job Search
 - Live job search through the Bundesagentur für Arbeit API.
 - Ausbildung offers through the Ausbildungssuche API.
-- Search and filter by keyword, location, field and starting year.
+- Search and filter by keyword, location, field, and starting year.
 - Job details and external application links.
 - Pagination and load more.
 - Recently viewed jobs and recent searches.
 
-### Candidate Profile and Job Matching
-- Create a candidate profile with skills, education, German level and preferences.
+### Candidate Profile & Job Matching
+- Candidate profiles with skills, education, German level, and preferences.
 - C++ matching engine integrated with the Node.js backend.
 - Estimated job suitability scores.
 - Match breakdown and matched skills.
@@ -26,17 +46,16 @@ The project combines live job listings, candidate profiles, an estimated job-mat
 
 ### Application Tracking
 - Track jobs and manage applications.
-- Update application status, application date, deadlines and notes.
+- Update application status, application date, deadlines, and notes.
 - Dashboard statistics and application progress.
 - Upcoming deadline management.
 - Company breakdown and application analytics.
-- Search, filter and sort applications.
+- Search, filter, and sort applications.
 
 ### Productivity
-- Saved jobs.
-- Job comparison.
-- Job tags.
-- Job alerts and browser notifications.
+- Saved jobs and job comparison.
+- Job tags and alerts.
+- Browser notifications.
 - New jobs since last visit.
 - CSV export.
 - Application backup and restore.
@@ -47,7 +66,9 @@ The project combines live job listings, candidate profiles, an estimated job-mat
 - Job source health monitoring.
 - Duplicate application protection.
 - Input validation and backup validation.
-- Local application data storage.
+- Per-user server-side data storage.
+
+---
 
 ## Technology Stack
 
@@ -55,24 +76,41 @@ The project combines live job listings, candidate profiles, an estimated job-mat
 |---|---|
 | Backend | Node.js |
 | Frontend | HTML, CSS, JavaScript |
-| Job matching | C++ |
-| Build system | CMake |
-| JSON handling in C++ | nlohmann/json |
-| Application storage | SQLite (per-user server-side storage) |
-| Authentication | Argon2id password hashing and server-managed sessions |
-| External data | Bundesagentur für Arbeit APIs |
+| Job Matching | C++ |
+| Build System | CMake |
+| C++ JSON Library | nlohmann/json |
+| Database | SQLite |
+| Authentication | Argon2id password hashing |
+| Sessions | Server-managed sessions |
+| External Data | Bundesagentur für Arbeit APIs |
 
 The Node.js backend uses built-in modules rather than Express.
 
+---
+
+## Architecture
+
+The application uses a client-server architecture with server-side authentication and account-isolated data storage.
+
+- **Frontend:** Provides the job search, candidate profile, matching, and application management interfaces.
+- **Backend:** Handles authentication, sessions, API requests, validation, and application workflows.
+- **Database:** SQLite stores user accounts and account-specific application data.
+- **Matching Engine:** A C++ application evaluates job suitability using candidate and job information.
+- **External APIs:** Provide job listing data.
+
+---
+
 ## Requirements
 
-- Node.js
+- Node.js 24.15.0 or newer
 - CMake 3.20 or newer
 - C++20-compatible compiler
 - nlohmann/json C++ library
 - Make or another supported CMake build tool
 
-## Installation and Setup
+---
+
+## Installation & Setup
 
 ### 1. Clone the repository
 
@@ -81,13 +119,11 @@ git clone YOUR_GITHUB_REPOSITORY_URL
 cd ausbildung-tracker
 ```
 
-Replace `YOUR_GITHUB_REPOSITORY_URL` with your actual repository URL.
+Replace `YOUR_GITHUB_REPOSITORY_URL` with the repository's HTTPS or SSH URL.
 
+### 2. Install and configure environment variables
 
-
-### 2. Configure environment variables
-
-Copy `.env.example` to `.env` and configure the required values.
+Copy the example environment file:
 
 ```bash
 cp .env.example .env
@@ -99,7 +135,7 @@ Generate a secure secret:
 node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 ```
 
-Set `RATE_LIMIT_SECRET` to the generated 64-character hexadecimal value.
+Set `RATE_LIMIT_SECRET` in `.env` to the generated 64-character hexadecimal value.
 
 For local development:
 
@@ -110,18 +146,16 @@ APP_ORIGIN=http://localhost:3000
 RATE_LIMIT_SECRET=your_generated_secret
 ```
 
-For production, set `NODE_ENV=production` and configure `APP_ORIGIN` with your public HTTPS origin. Keep `.env` private and never commit it.
+Keep `.env` private. Never commit it or share its secret.
 
-
-
-### 3. Build the C++ matcher
+### 3. Build the C++ matching engine
 
 ```bash
 cmake -S matcher -B matcher/build
 cmake --build matcher/build
 ```
 
-On Windows with MinGW, use:
+On Windows with MinGW:
 
 ```bash
 cmake -S matcher -B matcher/build -G "MinGW Makefiles"
@@ -130,18 +164,19 @@ cmake --build matcher/build
 
 Make sure CMake can find the nlohmann/json package.
 
-### 4. Start the Node.js server
+### 4. Start the application
 
 ```bash
-node --env-file=.env server.js
-
+npm start
 ```
 
-Open:
+Open the application in your browser:
 
 ```text
 http://localhost:3000
 ```
+
+---
 
 ## Project Structure
 
@@ -154,35 +189,37 @@ ausbildung-tracker/
 ├── matcher/
 │   ├── main.cpp
 │   ├── CMakeLists.txt
-│   └── build/              # Generated locally, not committed
+│   └── build/              # Generated locally
 ├── public/
 │   ├── index.html
 │   ├── app.js
 │   ├── style.css
 │   └── ...
 ├── server.js
+├── auth.js
+├── database.js
 ├── jobs.json
+├── package.json
 ├── package-lock.json
+├── .env.example
 ├── .gitignore
 └── README.md
 ```
 
+---
 
-## Data and Privacy
+## Data & Privacy
 
 - User accounts are managed by the Node.js backend.
 - Passwords are stored as Argon2id hashes, never as plaintext.
-- Authentication uses secure server-managed sessions.
-- Applications, candidate profiles, saved jobs, preferences,
-  activity history, CV data and other account records are stored
-  in SQLite and scoped to the authenticated user.
-- Account backups are exported and restored through authenticated
-  server endpoints.
-- The `data.json` file was used by the legacy storage system and
-  is no longer used by the application.
-- `data.json` remains excluded from version control.
+- Authentication uses server-managed sessions.
+- Applications, candidate profiles, saved jobs, preferences, activity history, CV data, and other account records are stored in SQLite and scoped to the authenticated user.
+- Account backups are exported and restored through authenticated server endpoints.
+- The legacy `data.json` storage system is no longer used by the application and remains excluded from version control.
 - Public job listings are maintained separately in `jobs.json`.
 - Theme and accessibility preferences may remain in browser storage.
+
+---
 
 ## Current Limitations
 
@@ -191,17 +228,23 @@ ausbildung-tracker/
 - Matching results are estimates based on available information.
 - The C++ matcher must be built locally before using matching functionality.
 
+---
+
 ## Future Improvements
 
 - More comprehensive job requirement extraction.
 - Improved explainable job matching.
 - Better handling of incomplete job descriptions.
-- Expand automated testing for authentication, account isolation,
-  database operations and application workflows.
+- Expand automated testing for authentication, account isolation, database operations, and application workflows.
 - Improve deployment documentation and production monitoring.
 
 ---
 
-Built as a personal project to make searching for IT Ausbildung opportunities and managing applications in Germany easier.
+## License
 
-<!-- ///// -->
+No license has currently been specified. All rights remain with the project author unless a license is added.
+
+---
+
+**Ausbildung Tracker** — Built as a personal project to make finding IT Ausbildung opportunities and managing applications in Germany easier.
+
