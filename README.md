@@ -131,7 +131,7 @@ The application uses a client-server architecture with server-side authenticatio
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/nask-dev9/Ausbildung-tracker.git
 cd ausbildung-tracker
 ```
 
